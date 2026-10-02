@@ -98,3 +98,12 @@ def test_html_in_notes_is_rendered(tmp_path):
     page = text(client.get("/trip/104/"))
     assert 'Staying in <a href="http://example.org/hotel">the hotel</a>.' in page
     assert "<strike>Dim sum</strike> every day." in page
+
+
+def test_pin_passes_accuracy_so_the_map_can_zoom(app, client):
+    write_cache(app, 101, dated=[photo("1", lat=42.36, lon=-71.06, accuracy=16),
+                                 photo("2", lat=42.3, lon=-71.1, accuracy="6")])
+    page = text(client.get("/trip/101/"))
+    assert "return centermap(42.36, -71.06, 16)" in page
+    assert "return centermap(42.3, -71.1, 6)" in page
+    assert "map.setView([latitude, longitude], zoom_for(accuracy))" in page

@@ -41,7 +41,7 @@
         {% for photo in photos.photo %}
           <span class="image">
             <a href="{{ photo.page_url }}" class="img"><img src="{{ photo.url_sq }}" width="75" height="75" alt="{{ photo.title }}"{% if photo.dopplr %} class="dopplr"{% endif %} title="View '{{ photo.title }}' at Flickr." id="photo-{{ photo.id }}"></a>
-            {% if photo.geo %}<span class="geo"><a href="#" onclick="return centermap({{ photo.latitude }}, {{ photo.longitude }})" title="This photo has a location."><img src="{{ url_for('static', filename='images/pushpin-whitesmall.png') }}" class="pin" alt=""></a></span>{% endif %}
+            {% if photo.geo %}<span class="geo"><a href="#" onclick="return centermap({{ photo.latitude }}, {{ photo.longitude }}, {{ photo.accuracy|int }})" title="This photo has a location."><img src="{{ url_for('static', filename='images/pushpin-whitesmall.png') }}" class="pin" alt=""></a></span>{% endif %}
           </span>
         {% endfor %}
 
@@ -77,7 +77,7 @@
         <li>Searching on date taken</li>
       </ul>
 
-      <p>Photos with a pin have a location; click the pin to show it on the map.</p>
+      <p>Photos with a pin have a location; click the pin to zoom the map to it.</p>
 
       <h3>More trips.</h3>
 
@@ -119,8 +119,17 @@
     // add the destination last to put it on top
     L.circleMarker(destination, { radius: 5, color: "#933", fillColor: "#e33", fillOpacity: 1, weight: 1 }).addTo(map);
 
-    function centermap(latitude, longitude) {
-      map.panTo([latitude, longitude]);
+    // Flickr accuracy runs from 1 (world) to 16 (street), close to Leaflet zoom levels.
+    function zoom_for(accuracy) {
+      if (!accuracy) return 11;  // unknown: assume city level
+      return Math.min(Math.max(accuracy, 4), 16);
+    }
+
+    var selected = null;
+    function centermap(latitude, longitude, accuracy) {
+      if (selected) map.removeLayer(selected);
+      selected = L.circleMarker([latitude, longitude], { radius: 7, color: "#e33", fillColor: "#fff", fillOpacity: 0.6, weight: 3 }).addTo(map);
+      map.setView([latitude, longitude], zoom_for(accuracy));
       return false;
     }
   </script>
