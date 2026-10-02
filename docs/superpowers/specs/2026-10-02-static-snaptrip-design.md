@@ -59,7 +59,7 @@ same stats logic. Only things that no longer work are replaced.
   rgb = "59ead8"
 
   [flickr]
-  user = "blech"            # username or NSID (contains "@N")
+  user = "48600109393@N01"  # username or NSID (contains "@N")
 
   [map]
   tile_url = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
