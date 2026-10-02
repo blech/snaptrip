@@ -1,0 +1,2554 @@
+{
+ "links": {
+  "101": {}, 
+  "102": {
+   "city_ids": [
+    102, 
+    109
+   ], 
+   "city_next": {
+    "id": 109, 
+    "status": "Future"
+   }, 
+   "next": {
+    "city": "Lyon", 
+    "id": 103, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Boston", 
+    "id": 101, 
+    "status": "Past"
+   }
+  }, 
+  "103": {
+   "city_ids": [
+    103
+   ], 
+   "next": {
+    "city": "Hong Kong", 
+    "id": 104, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Paris", 
+    "id": 102, 
+    "status": "Past"
+   }
+  }, 
+  "104": {
+   "city_ids": [
+    104
+   ], 
+   "next": {
+    "city": "Edinburgh", 
+    "id": 105, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Lyon", 
+    "id": 103, 
+    "status": "Past"
+   }
+  }, 
+  "105": {
+   "city_ids": [
+    105
+   ], 
+   "next": {
+    "city": "Glasgow", 
+    "id": 106, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Hong Kong", 
+    "id": 104, 
+    "status": "Past"
+   }
+  }, 
+  "106": {
+   "city_ids": [
+    106
+   ], 
+   "next": {
+    "city": "New York", 
+    "id": 107, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Edinburgh", 
+    "id": 105, 
+    "status": "Past"
+   }
+  }, 
+  "107": {
+   "city_ids": [
+    107
+   ], 
+   "next": {
+    "city": "Philadelphia", 
+    "id": 108, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Glasgow", 
+    "id": 106, 
+    "status": "Past"
+   }
+  }, 
+  "108": {
+   "city_ids": [
+    108
+   ], 
+   "next": {
+    "city": "Paris", 
+    "id": 109, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "New York", 
+    "id": 107, 
+    "status": "Past"
+   }
+  }, 
+  "109": {
+   "city_ids": [
+    102, 
+    109
+   ], 
+   "city_prev": {
+    "id": 102, 
+    "status": "Past"
+   }, 
+   "next": {
+    "city": "Sydney", 
+    "id": 110, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Philadelphia", 
+    "id": 108, 
+    "status": "Past"
+   }
+  }, 
+  "110": {
+   "city_ids": [
+    110
+   ], 
+   "next": {
+    "city": "Berlin", 
+    "id": 111, 
+    "status": "Past"
+   }, 
+   "prev": {
+    "city": "Paris", 
+    "id": 109, 
+    "status": "Past"
+   }
+  }, 
+  "111": {
+   "city_ids": [
+    111
+   ], 
+   "next": {
+    "city": "Tokyo", 
+    "id": 112, 
+    "status": "Future"
+   }, 
+   "prev": {
+    "city": "Sydney", 
+    "id": 110, 
+    "status": "Past"
+   }
+  }, 
+  "112": {
+   "city_ids": [
+    112
+   ], 
+   "prev": {
+    "city": "Berlin", 
+    "id": 111, 
+    "status": "Past"
+   }
+  }
+ }, 
+ "stats": {
+  "detail": {
+   "away": {
+    "days": 4.098360655737705, 
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "block_width": 22, 
+   "cities": {
+    "Berlin": {
+     "code": "DE", 
+     "country": "Germany", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "638242", 
+     "rgb": "d0c84a", 
+     "trip_list": [
+      {
+       "trip": 111
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Boston": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "2367105", 
+     "rgb": "cb7258", 
+     "trip_list": [
+      {
+       "trip": 101
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Edinburgh": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "19344", 
+     "rgb": "6c4ad0", 
+     "trip_list": [
+      {
+       "trip": 105
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Glasgow": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "21125", 
+     "rgb": "4ad08c", 
+     "trip_list": [
+      {
+       "trip": 106
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "country": "Hong Kong", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 8, 
+     "id": "2165352", 
+     "rgb": "d04a8c", 
+     "trip_list": [
+      {
+       "trip": 104
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Lyon": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 2, 
+     "id": "609125", 
+     "rgb": "e0a030", 
+     "trip_list": [
+      {
+       "trip": 103
+      }
+     ], 
+     "trips": 1
+    }, 
+    "New York": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 7, 
+     "id": "2459115", 
+     "rgb": "f4334f", 
+     "trip_list": [
+      {
+       "trip": 107
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Paris": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "615702", 
+     "rgb": "4a7bd0", 
+     "trip_list": [
+      {
+       "trip": 102
+      }, 
+      {
+       "trip": 109
+      }
+     ], 
+     "trips": 2
+    }, 
+    "Philadelphia": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "2471217", 
+     "rgb": "8cd04a", 
+     "trip_list": [
+      {
+       "trip": 108
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Sydney": {
+     "code": "AU", 
+     "country": "Australia", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 16, 
+     "id": "1105779", 
+     "rgb": "30a0e0", 
+     "trip_list": [
+      {
+       "trip": 110
+      }
+     ], 
+     "trips": 1
+    }
+   }, 
+   "countries": {
+    "Australia": {
+     "code": "AU", 
+     "display": "Australia", 
+     "duration": 16, 
+     "inline": "Australia", 
+     "rgb": "4442e4", 
+     "rgb_scaled": "0300ff", 
+     "scaled": 100, 
+     "trips": 1
+    }, 
+    "France": {
+     "code": "FR", 
+     "display": "France", 
+     "duration": 8, 
+     "inline": "France", 
+     "rgb": "0309a6", 
+     "rgb_scaled": "6766ff", 
+     "scaled": 50, 
+     "trips": 3
+    }, 
+    "Germany": {
+     "code": "DE", 
+     "display": "Germany", 
+     "duration": 3, 
+     "inline": "Germany", 
+     "rgb": "d8b009", 
+     "rgb_scaled": "a8a7ff", 
+     "scaled": 18, 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "display": "Hong Kong", 
+     "duration": 8, 
+     "inline": "Hong Kong", 
+     "rgb": "8b476f", 
+     "rgb_scaled": "6766ff", 
+     "scaled": 50, 
+     "trips": 1
+    }, 
+    "United Kingdom": {
+     "code": "GB", 
+     "display": "United Kingdom", 
+     "duration": 4, 
+     "inline": "the United Kingdom", 
+     "rgb": "89f9c9", 
+     "rgb_scaled": "9a99ff", 
+     "scaled": 25, 
+     "trips": 2
+    }, 
+    "United States": {
+     "code": "US", 
+     "display": "United States", 
+     "duration": 14, 
+     "inline": "the United States", 
+     "rgb": "f253ef", 
+     "rgb_scaled": "1d1aff", 
+     "scaled": 87, 
+     "trips": 3
+    }
+   }, 
+   "future": 1, 
+   "home": {
+    "days": 95.90163934426229, 
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "months": {
+    "1": {
+     "cities": [
+      {
+       "trip": 108
+      }
+     ], 
+     "duration": 1, 
+     "trips": 1
+    }, 
+    "11": {
+     "cities": [
+      {
+       "trip": 102
+      }, 
+      {
+       "trip": 103
+      }
+     ], 
+     "duration": 6, 
+     "trips": 2
+    }, 
+    "12": {
+     "cities": [
+      {
+       "trip": 107
+      }, 
+      {
+       "trip": 110
+      }
+     ], 
+     "duration": 23, 
+     "trips": 2
+    }, 
+    "3": {
+     "cities": [
+      {
+       "trip": 104
+      }
+     ], 
+     "duration": 8, 
+     "trips": 1
+    }, 
+    "5": {
+     "cities": [
+      {
+       "trip": 109
+      }
+     ], 
+     "duration": 2, 
+     "trips": 1
+    }, 
+    "6": {
+     "cities": [
+      {
+       "trip": 105
+      }, 
+      {
+       "trip": 106
+      }
+     ], 
+     "duration": 4, 
+     "trips": 2
+    }, 
+    "8": {
+     "cities": [
+      {
+       "trip": 101
+      }
+     ], 
+     "duration": 6, 
+     "trips": 1
+    }, 
+    "9": {
+     "cities": [
+      {
+       "trip": 111
+      }
+     ], 
+     "duration": 3, 
+     "trips": 1
+    }
+   }, 
+   "ordered": {
+    "cities": [
+     "Sydney", 
+     "Hong Kong", 
+     "New York", 
+     "Paris", 
+     "Boston", 
+     "Edinburgh", 
+     "Berlin", 
+     "Lyon", 
+     "Philadelphia", 
+     "Glasgow"
+    ], 
+    "countries": [
+     "Australia", 
+     "United States", 
+     "France", 
+     "Hong Kong", 
+     "United Kingdom", 
+     "Germany"
+    ], 
+    "types": [
+     "train", 
+     "plane", 
+     "car", 
+     "ferry"
+    ], 
+    "years": [
+     2013, 
+     2011, 
+     2010, 
+     2009, 
+     2008, 
+     2007
+    ], 
+    "years_by_days": [
+     2008, 
+     2007, 
+     2010, 
+     2009, 
+     2011, 
+     2013
+    ], 
+    "years_by_dist": [
+     2008, 
+     2010, 
+     2011, 
+     2007, 
+     2009, 
+     2013
+    ], 
+    "years_by_trip": [
+     2008, 
+     2007, 
+     2009, 
+     2010, 
+     2013, 
+     2011
+    ]
+   }, 
+   "rgb": "0300ff", 
+   "rgb_start": "ccccff", 
+   "top_year_trips": 4, 
+   "trips": 11, 
+   "trips_per_block": 1, 
+   "types": {
+    "car": {
+     "distance": 134, 
+     "journeys": 2, 
+     "scaled": 60, 
+     "trips": 1.0
+    }, 
+    "ferry": {
+     "distance": 688, 
+     "journeys": 2, 
+     "scaled": 60, 
+     "trips": 1.0
+    }, 
+    "plane": {
+     "distance": 74986, 
+     "journeys": 8, 
+     "scaled": 240, 
+     "trips": 4.0
+    }, 
+    "train": {
+     "distance": 3214, 
+     "journeys": 8, 
+     "scaled": 240, 
+     "trips": 4.0
+    }
+   }, 
+   "years": {
+    "2007": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 114, 
+     "distance": 12425, 
+     "duration": 12, 
+     "duration_scaled": 192, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 3, 
+     "trips_blocks": 3.0, 
+     "trips_blocks_l": [
+      true, 
+      true, 
+      true
+     ], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 180
+    }, 
+    "2008": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 240, 
+     "distance": 26090, 
+     "duration": 15, 
+     "duration_scaled": 240, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 4, 
+     "trips_blocks": 4.0, 
+     "trips_blocks_l": [
+      true, 
+      true, 
+      true, 
+      true
+     ], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 240
+    }, 
+    "2009": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 60, 
+     "distance": 6531, 
+     "duration": 6, 
+     "duration_scaled": 96, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 2, 
+     "trips_blocks": 2.0, 
+     "trips_blocks_l": [
+      true, 
+      true
+     ], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 120
+    }, 
+    "2010": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 156, 
+     "distance": 16988, 
+     "duration": 11, 
+     "duration_scaled": 176, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 1, 
+     "trips_blocks": 1.0, 
+     "trips_blocks_l": [
+      true
+     ], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 60
+    }, 
+    "2011": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 156, 
+     "distance": 16988, 
+     "duration": 4, 
+     "duration_scaled": 64, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 0, 
+     "trips_blocks": 0.0, 
+     "trips_blocks_l": [], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 0
+    }, 
+    "2013": {
+     "away": {
+      "days": 4.098360655737705
+     }, 
+     "dist_scaled": 17, 
+     "distance": 1868, 
+     "duration": 3, 
+     "duration_scaled": 48, 
+     "home": {
+      "days": 95.90163934426229
+     }, 
+     "trips": 1, 
+     "trips_blocks": 1.0, 
+     "trips_blocks_l": [
+      true
+     ], 
+     "trips_blocks_r": 0, 
+     "trips_scaled": 60
+    }
+   }
+  }, 
+  "front": {
+   "away": {
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "cities": {
+    "Berlin": {
+     "code": "DE", 
+     "country": "Germany", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "638242", 
+     "rgb": "d0c84a", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Boston": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "2367105", 
+     "rgb": "cb7258", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Edinburgh": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "19344", 
+     "rgb": "6c4ad0", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Glasgow": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "21125", 
+     "rgb": "4ad08c", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "country": "Hong Kong", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 8, 
+     "id": "2165352", 
+     "rgb": "d04a8c", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Lyon": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 2, 
+     "id": "609125", 
+     "rgb": "e0a030", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "New York": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 7, 
+     "id": "2459115", 
+     "rgb": "f4334f", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Paris": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "615702", 
+     "rgb": "4a7bd0", 
+     "trip_list": [], 
+     "trips": 2
+    }, 
+    "Philadelphia": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "2471217", 
+     "rgb": "8cd04a", 
+     "trip_list": [], 
+     "trips": 1
+    }, 
+    "Sydney": {
+     "code": "AU", 
+     "country": "Australia", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 16, 
+     "id": "1105779", 
+     "rgb": "30a0e0", 
+     "trip_list": [], 
+     "trips": 1
+    }
+   }, 
+   "countries": {
+    "Australia": {
+     "code": "AU", 
+     "display": "Australia", 
+     "duration": 16, 
+     "inline": "Australia", 
+     "rgb": "4442e4", 
+     "trips": 1
+    }, 
+    "France": {
+     "code": "FR", 
+     "display": "France", 
+     "duration": 8, 
+     "inline": "France", 
+     "rgb": "0309a6", 
+     "trips": 3
+    }, 
+    "Germany": {
+     "code": "DE", 
+     "display": "Germany", 
+     "duration": 3, 
+     "inline": "Germany", 
+     "rgb": "d8b009", 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "display": "Hong Kong", 
+     "duration": 8, 
+     "inline": "Hong Kong", 
+     "rgb": "8b476f", 
+     "trips": 1
+    }, 
+    "United Kingdom": {
+     "code": "GB", 
+     "display": "United Kingdom", 
+     "duration": 4, 
+     "inline": "the United Kingdom", 
+     "rgb": "89f9c9", 
+     "trips": 2
+    }, 
+    "United States": {
+     "code": "US", 
+     "display": "United States", 
+     "duration": 14, 
+     "inline": "the United States", 
+     "rgb": "f253ef", 
+     "trips": 3
+    }
+   }, 
+   "future": 1, 
+   "home": {
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "months": {}, 
+   "ordered": {
+    "cities": [
+     "Sydney", 
+     "Hong Kong", 
+     "New York", 
+     "Paris", 
+     "Boston", 
+     "Edinburgh", 
+     "Berlin", 
+     "Lyon", 
+     "Philadelphia", 
+     "Glasgow"
+    ], 
+    "countries": [
+     "Australia", 
+     "United States", 
+     "France", 
+     "Hong Kong", 
+     "United Kingdom", 
+     "Germany"
+    ], 
+    "types": [], 
+    "years": [
+     2013, 
+     2011, 
+     2010, 
+     2009, 
+     2008, 
+     2007
+    ], 
+    "years_by_days": [
+     2008, 
+     2007, 
+     2010, 
+     2009, 
+     2011, 
+     2013
+    ], 
+    "years_by_dist": [
+     2007, 
+     2008, 
+     2009, 
+     2010, 
+     2011, 
+     2013
+    ], 
+    "years_by_trip": [
+     2008, 
+     2007, 
+     2009, 
+     2010, 
+     2013, 
+     2011
+    ]
+   }, 
+   "trips": 11, 
+   "types": {}, 
+   "years": {
+    "2007": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 12, 
+     "home": {}, 
+     "trips": 3
+    }, 
+    "2008": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 15, 
+     "home": {}, 
+     "trips": 4
+    }, 
+    "2009": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 6, 
+     "home": {}, 
+     "trips": 2
+    }, 
+    "2010": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 11, 
+     "home": {}, 
+     "trips": 1
+    }, 
+    "2011": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 4, 
+     "home": {}, 
+     "trips": 0
+    }, 
+    "2013": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 3, 
+     "home": {}, 
+     "trips": 1
+    }
+   }
+  }, 
+  "helvetica": {
+   "away": {
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "cities": {
+    "Berlin": {
+     "code": "DE", 
+     "country": "Germany", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "638242", 
+     "rgb": "d0c84a", 
+     "trip_list": [
+      {
+       "trip": 111
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Boston": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "2367105", 
+     "rgb": "cb7258", 
+     "trip_list": [
+      {
+       "trip": 101
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Edinburgh": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 3, 
+     "id": "19344", 
+     "rgb": "6c4ad0", 
+     "trip_list": [
+      {
+       "trip": 105
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Glasgow": {
+     "code": "GB", 
+     "country": "United Kingdom", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "21125", 
+     "rgb": "4ad08c", 
+     "trip_list": [
+      {
+       "trip": 106
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "country": "Hong Kong", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 8, 
+     "id": "2165352", 
+     "rgb": "d04a8c", 
+     "trip_list": [
+      {
+       "trip": 104
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Lyon": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 2, 
+     "id": "609125", 
+     "rgb": "e0a030", 
+     "trip_list": [
+      {
+       "trip": 103
+      }
+     ], 
+     "trips": 1
+    }, 
+    "New York": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 7, 
+     "id": "2459115", 
+     "rgb": "f4334f", 
+     "trip_list": [
+      {
+       "trip": 107
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Paris": {
+     "code": "FR", 
+     "country": "France", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 6, 
+     "id": "615702", 
+     "rgb": "4a7bd0", 
+     "trip_list": [
+      {
+       "trip": 102
+      }, 
+      {
+       "trip": 109
+      }
+     ], 
+     "trips": 2
+    }, 
+    "Philadelphia": {
+     "code": "US", 
+     "country": "United States", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 1, 
+     "id": "2471217", 
+     "rgb": "8cd04a", 
+     "trip_list": [
+      {
+       "trip": 108
+      }
+     ], 
+     "trips": 1
+    }, 
+    "Sydney": {
+     "code": "AU", 
+     "country": "Australia", 
+     "dist_from": 0, 
+     "dist_to": 0, 
+     "duration": 16, 
+     "id": "1105779", 
+     "rgb": "30a0e0", 
+     "trip_list": [
+      {
+       "trip": 110
+      }
+     ], 
+     "trips": 1
+    }
+   }, 
+   "countries": {
+    "Australia": {
+     "code": "AU", 
+     "display": "Australia", 
+     "duration": 16, 
+     "inline": "Australia", 
+     "rgb": "4442e4", 
+     "trips": 1
+    }, 
+    "France": {
+     "code": "FR", 
+     "display": "France", 
+     "duration": 8, 
+     "inline": "France", 
+     "rgb": "0309a6", 
+     "trips": 3
+    }, 
+    "Germany": {
+     "code": "DE", 
+     "display": "Germany", 
+     "duration": 3, 
+     "inline": "Germany", 
+     "rgb": "d8b009", 
+     "trips": 1
+    }, 
+    "Hong Kong": {
+     "code": "HK", 
+     "display": "Hong Kong", 
+     "duration": 8, 
+     "inline": "Hong Kong", 
+     "rgb": "8b476f", 
+     "trips": 1
+    }, 
+    "United Kingdom": {
+     "code": "GB", 
+     "display": "United Kingdom", 
+     "duration": 4, 
+     "inline": "the United Kingdom", 
+     "rgb": "89f9c9", 
+     "trips": 2
+    }, 
+    "United States": {
+     "code": "US", 
+     "display": "United States", 
+     "duration": 14, 
+     "inline": "the United States", 
+     "rgb": "f253ef", 
+     "trips": 3
+    }
+   }, 
+   "future": 1, 
+   "home": {
+    "duration": 0, 
+    "trips": 0
+   }, 
+   "months": {}, 
+   "ordered": {
+    "cities": [
+     "Sydney", 
+     "Hong Kong", 
+     "New York", 
+     "Paris", 
+     "Boston", 
+     "Edinburgh", 
+     "Berlin", 
+     "Lyon", 
+     "Philadelphia", 
+     "Glasgow"
+    ], 
+    "countries": [
+     "Australia", 
+     "United States", 
+     "France", 
+     "Hong Kong", 
+     "United Kingdom", 
+     "Germany"
+    ], 
+    "types": [], 
+    "years": [
+     2013, 
+     2011, 
+     2010, 
+     2009, 
+     2008, 
+     2007
+    ], 
+    "years_by_days": [
+     2008, 
+     2007, 
+     2010, 
+     2009, 
+     2011, 
+     2013
+    ], 
+    "years_by_dist": [
+     2007, 
+     2008, 
+     2009, 
+     2010, 
+     2011, 
+     2013
+    ], 
+    "years_by_trip": [
+     2008, 
+     2007, 
+     2009, 
+     2010, 
+     2013, 
+     2011
+    ]
+   }, 
+   "trips": 11, 
+   "types": {}, 
+   "years": {
+    "2007": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 12, 
+     "home": {}, 
+     "trips": 3
+    }, 
+    "2008": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 15, 
+     "home": {}, 
+     "trips": 4
+    }, 
+    "2009": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 6, 
+     "home": {}, 
+     "trips": 2
+    }, 
+    "2010": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 11, 
+     "home": {}, 
+     "trips": 1
+    }, 
+    "2011": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 4, 
+     "home": {}, 
+     "trips": 0
+    }, 
+    "2013": {
+     "away": {}, 
+     "distance": 0, 
+     "duration": 3, 
+     "home": {}, 
+     "trips": 1
+    }
+   }
+  }, 
+  "years": {
+   "2007": {
+    "away": {
+     "days": 3.278688524590164, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "block_width": 30, 
+    "cities": {
+     "Boston": {
+      "code": "US", 
+      "country": "United States", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 6, 
+      "id": "2367105", 
+      "rgb": "cb7258", 
+      "trip_list": [
+       {
+        "trip": 101
+       }
+      ], 
+      "trips": 1
+     }, 
+     "Lyon": {
+      "code": "FR", 
+      "country": "France", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 2, 
+      "id": "609125", 
+      "rgb": "e0a030", 
+      "trip_list": [
+       {
+        "trip": 103
+       }
+      ], 
+      "trips": 1
+     }, 
+     "Paris": {
+      "code": "FR", 
+      "country": "France", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 4, 
+      "id": "615702", 
+      "rgb": "4a7bd0", 
+      "trip_list": [
+       {
+        "trip": 102
+       }
+      ], 
+      "trips": 1
+     }
+    }, 
+    "countries": {
+     "France": {
+      "code": "FR", 
+      "display": "France", 
+      "duration": 6, 
+      "inline": "France", 
+      "rgb": "0309a6", 
+      "rgb_scaled": "ff00fa", 
+      "scaled": 100, 
+      "trips": 2
+     }, 
+     "United States": {
+      "code": "US", 
+      "display": "United States", 
+      "duration": 6, 
+      "inline": "the United States", 
+      "rgb": "f253ef", 
+      "rgb_scaled": "ff00fa", 
+      "scaled": 100, 
+      "trips": 1
+     }
+    }, 
+    "future": 1, 
+    "home": {
+     "days": 96.72131147540983, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "months": {
+     "11": {
+      "cities": [
+       {
+        "trip": 102
+       }, 
+       {
+        "trip": 103
+       }
+      ], 
+      "duration": 6, 
+      "trips": 2
+     }, 
+     "8": {
+      "cities": [
+       {
+        "trip": 101
+       }
+      ], 
+      "duration": 6, 
+      "trips": 1
+     }
+    }, 
+    "ordered": {
+     "cities": [
+      "Boston", 
+      "Paris", 
+      "Lyon"
+     ], 
+     "countries": [
+      "United States", 
+      "France"
+     ], 
+     "types": [
+      "train", 
+      "plane"
+     ], 
+     "years": [
+      2013, 
+      2010, 
+      2009, 
+      2008, 
+      2007
+     ], 
+     "years_by_days": [
+      2007, 
+      2008, 
+      2009, 
+      2010, 
+      2013
+     ], 
+     "years_by_trip": [
+      2007, 
+      2008, 
+      2009, 
+      2010, 
+      2013
+     ]
+    }, 
+    "rgb": "ff00fa", 
+    "rgb_start": "ffccfe", 
+    "top_year_trips": 3, 
+    "trips": 3, 
+    "trips_per_block": 1, 
+    "types": {
+     "plane": {
+      "distance": 10558, 
+      "journeys": 2, 
+      "scaled": 120, 
+      "trips": 1.0
+     }, 
+     "train": {
+      "distance": 1867, 
+      "journeys": 4, 
+      "scaled": 240, 
+      "trips": 2.0
+     }
+    }, 
+    "years": {
+     "2007": {
+      "away": {
+       "days": 3.278688524590164
+      }, 
+      "distance": 12425, 
+      "duration": 12, 
+      "duration_scaled": 240, 
+      "home": {
+       "days": 96.72131147540983
+      }, 
+      "trips": 3, 
+      "trips_blocks": 3.0, 
+      "trips_blocks_l": [
+       true, 
+       true, 
+       true
+      ], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 240
+     }, 
+     "2008": {
+      "away": {
+       "days": 3.278688524590164
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.72131147540983
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2009": {
+      "away": {
+       "days": 3.278688524590164
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.72131147540983
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2010": {
+      "away": {
+       "days": 3.278688524590164
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.72131147540983
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2013": {
+      "away": {
+       "days": 3.278688524590164
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.72131147540983
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }
+    }
+   }, 
+   "2008": {
+    "away": {
+     "days": 4.098360655737705, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "block_width": 22, 
+    "cities": {
+     "Edinburgh": {
+      "code": "GB", 
+      "country": "United Kingdom", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 3, 
+      "id": "19344", 
+      "rgb": "6c4ad0", 
+      "trip_list": [
+       {
+        "trip": 105
+       }
+      ], 
+      "trips": 1
+     }, 
+     "Glasgow": {
+      "code": "GB", 
+      "country": "United Kingdom", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 1, 
+      "id": "21125", 
+      "rgb": "4ad08c", 
+      "trip_list": [
+       {
+        "trip": 106
+       }
+      ], 
+      "trips": 1
+     }, 
+     "Hong Kong": {
+      "code": "HK", 
+      "country": "Hong Kong", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 8, 
+      "id": "2165352", 
+      "rgb": "d04a8c", 
+      "trip_list": [
+       {
+        "trip": 104
+       }
+      ], 
+      "trips": 1
+     }, 
+     "New York": {
+      "code": "US", 
+      "country": "United States", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 7, 
+      "id": "2459115", 
+      "rgb": "f4334f", 
+      "trip_list": [
+       {
+        "trip": 107
+       }
+      ], 
+      "trips": 1
+     }
+    }, 
+    "countries": {
+     "Hong Kong": {
+      "code": "HK", 
+      "display": "Hong Kong", 
+      "duration": 8, 
+      "inline": "Hong Kong", 
+      "rgb": "8b476f", 
+      "rgb_scaled": "ff0095", 
+      "scaled": 100, 
+      "trips": 1
+     }, 
+     "United Kingdom": {
+      "code": "GB", 
+      "display": "United Kingdom", 
+      "duration": 4, 
+      "inline": "the United Kingdom", 
+      "rgb": "89f9c9", 
+      "rgb_scaled": "ff66bf", 
+      "scaled": 50, 
+      "trips": 2
+     }, 
+     "United States": {
+      "code": "US", 
+      "display": "United States", 
+      "duration": 7, 
+      "inline": "the United States", 
+      "rgb": "f253ef", 
+      "rgb_scaled": "ff1aa0", 
+      "scaled": 87, 
+      "trips": 1
+     }
+    }, 
+    "future": 1, 
+    "home": {
+     "days": 95.90163934426229, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "months": {
+     "12": {
+      "cities": [
+       {
+        "trip": 107
+       }
+      ], 
+      "duration": 7, 
+      "trips": 1
+     }, 
+     "3": {
+      "cities": [
+       {
+        "trip": 104
+       }
+      ], 
+      "duration": 8, 
+      "trips": 1
+     }, 
+     "6": {
+      "cities": [
+       {
+        "trip": 105
+       }, 
+       {
+        "trip": 106
+       }
+      ], 
+      "duration": 4, 
+      "trips": 2
+     }
+    }, 
+    "ordered": {
+     "cities": [
+      "Hong Kong", 
+      "New York", 
+      "Edinburgh", 
+      "Glasgow"
+     ], 
+     "countries": [
+      "Hong Kong", 
+      "United States", 
+      "United Kingdom"
+     ], 
+     "types": [
+      "plane", 
+      "car", 
+      "train"
+     ], 
+     "years": [
+      2013, 
+      2010, 
+      2009, 
+      2008, 
+      2007
+     ], 
+     "years_by_days": [
+      2008, 
+      2009, 
+      2010, 
+      2013, 
+      2007
+     ], 
+     "years_by_trip": [
+      2008, 
+      2009, 
+      2010, 
+      2013, 
+      2007
+     ]
+    }, 
+    "rgb": "ff0095", 
+    "rgb_start": "ffccea", 
+    "top_year_trips": 4, 
+    "trips": 4, 
+    "trips_per_block": 1, 
+    "types": {
+     "car": {
+      "distance": 134, 
+      "journeys": 2, 
+      "scaled": 120, 
+      "trips": 1.0
+     }, 
+     "plane": {
+      "distance": 30452, 
+      "journeys": 4, 
+      "scaled": 240, 
+      "trips": 2.0
+     }, 
+     "train": {
+      "distance": 1089, 
+      "journeys": 2, 
+      "scaled": 120, 
+      "trips": 1.0
+     }
+    }, 
+    "years": {
+     "2007": {
+      "away": {
+       "days": 4.098360655737705
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 95.90163934426229
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2008": {
+      "away": {
+       "days": 4.098360655737705
+      }, 
+      "distance": 26090, 
+      "duration": 15, 
+      "duration_scaled": 240, 
+      "home": {
+       "days": 95.90163934426229
+      }, 
+      "trips": 4, 
+      "trips_blocks": 4.0, 
+      "trips_blocks_l": [
+       true, 
+       true, 
+       true, 
+       true
+      ], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 240
+     }, 
+     "2009": {
+      "away": {
+       "days": 4.098360655737705
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 95.90163934426229
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2010": {
+      "away": {
+       "days": 4.098360655737705
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 95.90163934426229
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2013": {
+      "away": {
+       "days": 4.098360655737705
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 95.90163934426229
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }
+    }
+   }, 
+   "2009": {
+    "away": {
+     "days": 0.819672131147541, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "block_width": 45, 
+    "cities": {
+     "Paris": {
+      "code": "FR", 
+      "country": "France", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 2, 
+      "id": "615702", 
+      "rgb": "4a7bd0", 
+      "trip_list": [
+       {
+        "trip": 109
+       }
+      ], 
+      "trips": 1
+     }, 
+     "Philadelphia": {
+      "code": "US", 
+      "country": "United States", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 1, 
+      "id": "2471217", 
+      "rgb": "8cd04a", 
+      "trip_list": [
+       {
+        "trip": 108
+       }
+      ], 
+      "trips": 1
+     }
+    }, 
+    "countries": {
+     "France": {
+      "code": "FR", 
+      "display": "France", 
+      "duration": 2, 
+      "inline": "France", 
+      "rgb": "0309a6", 
+      "rgb_scaled": "0009ff", 
+      "scaled": 100, 
+      "trips": 1
+     }, 
+     "United States": {
+      "code": "US", 
+      "display": "United States", 
+      "duration": 1, 
+      "inline": "the United States", 
+      "rgb": "f253ef", 
+      "rgb_scaled": "666bff", 
+      "scaled": 50, 
+      "trips": 1
+     }
+    }, 
+    "future": 1, 
+    "home": {
+     "days": 99.18032786885246, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "months": {
+     "1": {
+      "cities": [
+       {
+        "trip": 108
+       }
+      ], 
+      "duration": 1, 
+      "trips": 1
+     }, 
+     "5": {
+      "cities": [
+       {
+        "trip": 109
+       }
+      ], 
+      "duration": 2, 
+      "trips": 1
+     }
+    }, 
+    "ordered": {
+     "cities": [
+      "Paris", 
+      "Philadelphia"
+     ], 
+     "countries": [
+      "France", 
+      "United States"
+     ], 
+     "types": [
+      "ferry", 
+      "train"
+     ], 
+     "years": [
+      2013, 
+      2010, 
+      2009, 
+      2008, 
+      2007
+     ], 
+     "years_by_days": [
+      2009, 
+      2008, 
+      2010, 
+      2013, 
+      2007
+     ], 
+     "years_by_trip": [
+      2009, 
+      2008, 
+      2010, 
+      2013, 
+      2007
+     ]
+    }, 
+    "rgb": "0009ff", 
+    "rgb_start": "cccdff", 
+    "top_year_trips": 2, 
+    "trips": 2, 
+    "trips_per_block": 1, 
+    "types": {
+     "ferry": {
+      "distance": 688, 
+      "journeys": 2, 
+      "scaled": 240, 
+      "trips": 1.0
+     }, 
+     "train": {
+      "distance": 258, 
+      "journeys": 2, 
+      "scaled": 240, 
+      "trips": 1.0
+     }
+    }, 
+    "years": {
+     "2007": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2008": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2009": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "distance": 946, 
+      "duration": 3, 
+      "duration_scaled": 240, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 2, 
+      "trips_blocks": 2.0, 
+      "trips_blocks_l": [
+       true, 
+       true
+      ], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 240
+     }, 
+     "2010": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2013": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }
+    }
+   }, 
+   "2010": {
+    "away": {
+     "days": 3.0054644808743167, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "block_width": 90, 
+    "cities": {
+     "Sydney": {
+      "code": "AU", 
+      "country": "Australia", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 16, 
+      "id": "1105779", 
+      "rgb": "30a0e0", 
+      "trip_list": [
+       {
+        "trip": 110
+       }
+      ], 
+      "trips": 1
+     }
+    }, 
+    "countries": {
+     "Australia": {
+      "code": "AU", 
+      "display": "Australia", 
+      "duration": 16, 
+      "inline": "Australia", 
+      "rgb": "4442e4", 
+      "rgb_scaled": "0300ff", 
+      "scaled": 100, 
+      "trips": 1
+     }
+    }, 
+    "future": 1, 
+    "home": {
+     "days": 96.99453551912568, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "months": {
+     "12": {
+      "cities": [
+       {
+        "trip": 110
+       }
+      ], 
+      "duration": 16, 
+      "trips": 1
+     }
+    }, 
+    "ordered": {
+     "cities": [
+      "Sydney"
+     ], 
+     "countries": [
+      "Australia"
+     ], 
+     "types": [
+      "plane"
+     ], 
+     "years": [
+      2013, 
+      2011, 
+      2010, 
+      2009, 
+      2008, 
+      2007
+     ], 
+     "years_by_days": [
+      2010, 
+      2011, 
+      2007, 
+      2008, 
+      2009, 
+      2013
+     ], 
+     "years_by_trip": [
+      2010, 
+      2007, 
+      2008, 
+      2009, 
+      2011, 
+      2013
+     ]
+    }, 
+    "rgb": "0300ff", 
+    "rgb_start": "ccccff", 
+    "top_year_trips": 1, 
+    "trips": 1, 
+    "trips_per_block": 1, 
+    "types": {
+     "plane": {
+      "distance": 33976, 
+      "journeys": 2, 
+      "scaled": 240, 
+      "trips": 1.0
+     }
+    }, 
+    "years": {
+     "2007": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2008": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2009": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2010": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "distance": 16988, 
+      "duration": 11, 
+      "duration_scaled": 240, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 1, 
+      "trips_blocks": 1.0, 
+      "trips_blocks_l": [
+       true
+      ], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 240
+     }, 
+     "2011": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "distance": 16988, 
+      "duration": 4, 
+      "duration_scaled": 87, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2013": {
+      "away": {
+       "days": 3.0054644808743167
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 96.99453551912568
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }
+    }
+   }, 
+   "2011": null, 
+   "2013": {
+    "away": {
+     "days": 0.819672131147541, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "block_width": 90, 
+    "cities": {
+     "Berlin": {
+      "code": "DE", 
+      "country": "Germany", 
+      "dist_from": 0, 
+      "dist_to": 0, 
+      "duration": 3, 
+      "id": "638242", 
+      "rgb": "d0c84a", 
+      "trip_list": [
+       {
+        "trip": 111
+       }
+      ], 
+      "trips": 1
+     }
+    }, 
+    "countries": {
+     "Germany": {
+      "code": "DE", 
+      "display": "Germany", 
+      "duration": 3, 
+      "inline": "Germany", 
+      "rgb": "d8b009", 
+      "rgb_scaled": "ffcd00", 
+      "scaled": 100, 
+      "trips": 1
+     }
+    }, 
+    "future": 1, 
+    "home": {
+     "days": 99.18032786885246, 
+     "duration": 0, 
+     "trips": 0
+    }, 
+    "months": {
+     "9": {
+      "cities": [
+       {
+        "trip": 111
+       }
+      ], 
+      "duration": 3, 
+      "trips": 1
+     }
+    }, 
+    "ordered": {
+     "cities": [
+      "Berlin"
+     ], 
+     "countries": [
+      "Germany"
+     ], 
+     "types": [], 
+     "years": [
+      2013, 
+      2010, 
+      2009, 
+      2008, 
+      2007
+     ], 
+     "years_by_days": [
+      2013, 
+      2008, 
+      2009, 
+      2010, 
+      2007
+     ], 
+     "years_by_trip": [
+      2013, 
+      2008, 
+      2009, 
+      2010, 
+      2007
+     ]
+    }, 
+    "rgb": "ffcd00", 
+    "rgb_start": "fff5cc", 
+    "top_year_trips": 1, 
+    "trips": 1, 
+    "trips_per_block": 1, 
+    "types": {}, 
+    "years": {
+     "2007": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2008": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2009": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2010": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "duration": 0, 
+      "duration_scaled": 0, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 0, 
+      "trips_blocks": 0.0, 
+      "trips_blocks_l": [], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 0
+     }, 
+     "2013": {
+      "away": {
+       "days": 0.819672131147541
+      }, 
+      "distance": 1868, 
+      "duration": 3, 
+      "duration_scaled": 240, 
+      "home": {
+       "days": 99.18032786885246
+      }, 
+      "trips": 1, 
+      "trips_blocks": 1.0, 
+      "trips_blocks_l": [
+       true
+      ], 
+      "trips_blocks_r": 0, 
+      "trips_scaled": 240
+     }
+    }
+   }
+  }
+ }, 
+ "today": "2014-01-01", 
+ "trips": [
+  {
+   "distance": {
+    "out": 5279, 
+    "return": 5279
+   }, 
+   "id": 101, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 344, 
+    "return": 393
+   }, 
+   "id": 102, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "Lyon", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 393, 
+    "return": 737
+   }, 
+   "id": 103, 
+   "origin": "Paris", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 9641, 
+    "return": 9641
+   }, 
+   "id": 104, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 533, 
+    "return": 67
+   }, 
+   "id": 105, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "Glasgow", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 67, 
+    "return": 556
+   }, 
+   "id": 106, 
+   "origin": "Edinburgh", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 5585, 
+    "return": 5585
+   }, 
+   "id": 107, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 129, 
+    "return": 129
+   }, 
+   "id": 108, 
+   "origin": "New York", 
+   "overlap": true, 
+   "return": "New York", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 344, 
+    "return": 344
+   }, 
+   "id": 109, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 16988, 
+    "return": 16988
+   }, 
+   "id": 110, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 934, 
+    "return": 934
+   }, 
+   "id": 111, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Past"
+  }, 
+  {
+   "distance": {
+    "out": 9582, 
+    "return": 9582
+   }, 
+   "id": 112, 
+   "origin": "London", 
+   "overlap": false, 
+   "return": "London", 
+   "status": "Future"
+  }
+ ]
+}
