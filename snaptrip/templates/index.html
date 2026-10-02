@@ -2,84 +2,68 @@
         "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="en">
 <head>
-	<meta http-equiv="content-type" content="text/html; charset=utf-8">
-	<title>snaptrip - all {% if traveller.name != session.name %}{{ traveller.name }}'s{% else %}your{% endif %} trips</title>
-  <link rel="stylesheet" href="/style/core.css" title="Main styles for this page" type="text/css" media="all"> 
-  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.2.6/jquery.min.js"></script>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>snaptrip - all {{ traveller.name }}'s trips</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/core.css') }}" title="Main styles for this page" type="text/css" media="all">
+  <script src="{{ url_for('static', filename='vendor/jquery-3.7.1.min.js') }}"></script>
   <script type="text/javascript">
-    // set up onhover handlers
-
     $(document).ready(function() {
       $("ul#trips li").hover(function() {
         $(this).css({ backgroundColor:"#def" });
         $(this).children().children("a").css({ color:"#47a" });
-        // get URL
-        local = $(this).children().children("a").attr("href").substring(1);
-        window.status = window.location + local;
       }, function() {
-        $(this).css({ backgroundColor:"#fff" })
+        $(this).css({ backgroundColor:"#fff" });
         $(this).children().children("a").css({ color:"#69c" });
-        window.status = '';
       });
-      $("li").click(function() {
-        var href = ($(this).children().children("a").attr("href"));
-        if (href.match(/undefined/)) {
-          return false;
-        } else {
-          window.location.href = href;
-        }
+      $("ul#trips li").click(function() {
+        window.location.href = $(this).children().children("a").attr("href");
       });
 
       // if they're clickable, they should look clickable
-      $("ul#trips li").css({ cursor:"hand" });
       $("ul#trips li").css({ cursor:"pointer" });
-    })
+    });
 
-  // TODO hash should DTRT
-  function show_trips(type) {
-    $("h3 span#type").text(type);
-    
-    // TODO consolidate these, they're way too similar
-    if (type == "All") {
-      $("li.future:last").attr("class", "future last");
-      $("li.future").show();
-      $("li.past").show();
+    function show_trips(type) {
+      $("h3 span#type").text(type);
+
+      if (type == "All") {
+        $("li.future:last").attr("class", "future last");
+        $("li.future").show();
+        $("li.past").show();
+      }
+
+      if (type == "Future") {
+        $("li.future:last").attr("class", "future");
+        $("li.future").show();
+        $("li.past").hide();
+      }
+
+      if (type == "Past") {
+        $("li.future").hide();
+        $("li.past").show();
+      }
+
+      return false;
     }
-    
-    if (type == "Future") {
-      $("li.future:last").attr("class", "future");
-      $("li.future").show();
-      $("li.past").hide();
-    }
-  
-    if (type == "Past") {
-      $("li.future").hide();
-      $("li.past").show();
-    }
-  
-    return false;
-  }
   </script>
-
 </head>
 <body>
   {% include "includes/header.html" %}
-  
+
   <div id="content">
     <div id="main">
-    
-      <h3><span id="type">Past</span> trips{% if traveller.name != session.name %} for {{ traveller.name }}{% endif %}.</h3>
-    
+
+      <h3><span id="type">Past</span> trips for {{ traveller.name }}.</h3>
+
       {% if not trips %}
       <p>There are no trips in Dopplr to show.</p>
       {% endif %}
 
       <ul id="trips" class="dotted">
       {% for trip in trips | reverse %}
-        <li class="{{ trip.status|lower }}"><span class="block" style="background:#{{trip.city.rgb}}">&nbsp</span>
+        <li class="{{ trip.status|lower }}"><span class="block" style="background:#{{ trip.city.rgb }}">&nbsp;</span>
           <span class="city">{{ trip.city.name }}</span>
-    
-          {# reusable block? #}
+
           {% if trip.startdate.year == trip.finishdate.year %}
             {% if trip.startdate.month == trip.finishdate.month %}
               in <abbr>{{ trip.startdate.strftime("%B %Y") }}</abbr>
@@ -91,16 +75,14 @@
             from <abbr>{{ trip.startdate.strftime("%B %Y") }}</abbr>
               to <abbr>{{ trip.finishdate.strftime("%B %Y") }}</abbr>
           {% endif %}
-          
+
           <span class="status" style="color:#ccc;">{% if trip.status != "Past" %}{{ trip.status }}{% endif %}</span>
-    
-          <span class="internal"><a href="/trip/{{ trip.id }}">More on this trip</a></span>
-          <!-- <span class="external"><a href="http://www.dopplr.com/trip/{{ traveller.nick }}/{{ trip.id }}">View this trip at Dopplr</a></span> -->
-        
+
+          <span class="internal"><a href="{{ url_for('trip', trip_id=trip.id) }}">More on this trip</a></span>
         </li>
       {% endfor %}
       </ul>
-      
+
     </div>
 
     <div id="side">
@@ -108,72 +90,48 @@
       <h3>Where?</h3>
 
     {% if stats.current %}
-      <p>{% if traveller.name == session.name %}You are{% else %}{{ traveller.name }} is{% endif %} currently on a trip to {{ stats.current }}.</p>
+      <p>{{ traveller.name }} is currently on a trip to {{ stats.current }}.</p>
     {% endif %}
-      
-    {% if stats.ordered.years %}
-      
-      <p>{% if traveller.name == session.name %}You've{% else %}{% if stats.current %}They have{% else %}{{ traveller.name }} has {% endif %}{% endif %} been on trips in {% if numbers[stats.countries|length] %}{{ numbers[stats.countries|length] }}{% else %}{{ stats.countries|length }}{% endif %} countries, spending the most time in {{ stats.countries[stats.ordered.countries[0]].inline }}.</p>
 
-<!-- 
-      {{ stats.ordered.countries[0] }} equal? {{ stats.cities[stats.ordered.cities[0]].country }}
- -->
+    {% if stats.trips %}
+      {% set top_city = stats.cities[stats.ordered.cities[0]] %}
 
-      <p>{% if stats.ordered.countries[0] == stats.cities[stats.ordered.cities[0]].country %}
-           Within that country, 
-           {% if traveller.name == session.name %}you've{% else %}they've{% endif %} 
-           spent most time in {{ stats.ordered.cities[0] }}, 
-           with a total time there of {{ stats.cities[stats.ordered.cities[0]].duration }} 
-           days, during {% if numbers[stats.cities[stats.ordered.cities[0]].trips] %}{{ numbers[stats.cities[stats.ordered.cities[0]].trips] }}{% else %}{{ stats.cities[stats.ordered.cities[0]].trips }}{% endif %} trip{% if stats.cities[stats.ordered.cities[0]].trips != 1 %}s{% endif %}.
+      <p>{{ traveller.name }} has been on trips in {% if numbers[stats.countries|length] %}{{ numbers[stats.countries|length] }}{% else %}{{ stats.countries|length }}{% endif %} countries, spending the most time in {{ stats.countries[stats.ordered.countries[0]].inline }}.</p>
+
+      <p>{% if stats.ordered.countries[0] == top_city.country %}
+           Within that country, they've
+           spent most time in {{ stats.ordered.cities[0] }},
+           with a total time there of {{ top_city.duration }}
+           days, during {% if numbers[top_city.trips] %}{{ numbers[top_city.trips] }}{% else %}{{ top_city.trips }}{% endif %} trip{% if top_city.trips != 1 %}s{% endif %}.
          {% else %}
-           However, the city 
-           {% if traveller.name == session.name %}you've{% else %}they've{% endif %} 
-           spent most time in is {{ stats.ordered.cities[0] }}, 
-           in {{ stats.countries[stats.cities[stats.ordered.cities[0]].country].inline }}, {# countries ( cities ( most visited city ) ) inline #}
-           with a total time there of {{ stats.cities[stats.ordered.cities[0]].duration }} days, during {% if numbers[stats.cities[stats.ordered.cities[0]].trips] %}{{ numbers[stats.cities[stats.ordered.cities[0]].trips] }}{% else %}{{ stats.cities[stats.ordered.cities[0]].trips }}{% endif %} trip{% if stats.cities[stats.ordered.cities[0]].trips != 1 %}s{% endif %}.
+           However, the city they've
+           spent most time in is {{ stats.ordered.cities[0] }},
+           in {{ stats.countries[top_city.country].inline }},
+           with a total time there of {{ top_city.duration }} days, during {% if numbers[top_city.trips] %}{{ numbers[top_city.trips] }}{% else %}{{ top_city.trips }}{% endif %} trip{% if top_city.trips != 1 %}s{% endif %}.
          {% endif %}</p>
-            
-<!-- 
-      <ul id="where">
-      {% for country in stats.ordered.countries %}
-        <li><span class="country">{{ stats.countries[country].display }}</span> - 
-            {{ stats.countries[country].trips }} trip{% if stats.countries[country].trips != 1 %}s{% endif %}, 
-            {{ stats.countries[country].duration }} day{% if stats.countries[country].duration != 1 %}s{% endif %}</li>
-      {% endfor %}
-      </ul>
- -->
-    
+
       <h3>When?</h3>
-      
-      <p>{% if traveller.name == session.name %}You've{% else %}They've{% endif %}  added trips back to {{ stats.ordered.years[-1] }}, with the most trips in {{ stats.ordered.years_by_trip[0] }}: a total of {{ stats.years[stats.ordered.years_by_trip[0]].duration }} days.</p>
-      
-<!-- 
-      <ul id="when">
-      {% for year in stats.ordered.years %}
-        <li>{{ year }} - {{ stats.years[year] }} days</li>
-      {% endfor %}
-      </ul>
- -->
+
+      <p>They've added trips back to {{ stats.ordered.years[-1] }}, with the most trips in {{ stats.ordered.years_by_trip[0] }}: a total of {{ stats.years[stats.ordered.years_by_trip[0]].duration }} days.</p>
 
       {% if stats.future %}
-      <p id="trip_selector">Show 
+      <p id="trip_selector">Show
         <a href="#" onclick="javascript: return show_trips('Future');">{{ stats.future }} future trips</a>,
-        <span style="background:#def;">{{ trips|length - stats.future }} past trips</span>, or 
+        <span style="background:#def;">{{ trips|length - stats.future }} past trips</span>, or
         <a href="#" onclick="javascript: return show_trips('All');">all {{ trips|length }} trips</a>.</p>
 
       <p>(The statistics shown here only cover past trips.)</p>
-
       {% endif %}
 
-        <h3>More?</h3>
-      
-      <p>You can see more information about {% if traveller.name == session.name %}your{% else %}{{ traveller.name }}'s{% endif %} trips on {% if traveller.name == session.name %}your{% else %}their{% endif %} <a href="/overview/{{ traveller.nick }}">overview</a> pages, or download a <a href="/overview/dopplr.csv">CSV data file</a> of all your journeys.</p>
+      <h3>More?</h3>
+
+      <p>You can see more information about {{ traveller.name }}'s trips on their <a href="{{ url_for('overview') }}">overview</a> pages.</p>
 
     {% else %}
       <p>According to Dopplr, nowhere.</p>
     {% endif %}
 
-      <div id="ee"><a href="?hel=vetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;?</a></div>
+      <div id="ee"><a href="{{ url_for('helvetica') }}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;?</a></div>
     </div>
   </div>
 </body>

@@ -2,17 +2,15 @@
         "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="en">
 <head>
-	<meta http-equiv="content-type" content="text/html; charset=utf-8">
-	<title>snaptrip - all {% if traveller.name != session.name %}{{ traveller.name }}'s{% else %}your{% endif %} trips</title>
-  <link rel="stylesheet" href="/style/core.css" title="Main styles for this page" type="text/css" media="all"> 
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>snaptrip - all {{ traveller.name }}'s trips</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/core.css') }}" title="Main styles for this page" type="text/css" media="all">
   <style type="text/css">
-    body {}
-    
     div#wrapper {
       margin: 10px;
       padding: 0px;
     }
-    
+
     div.city {
       font: 64px "Helvetica Neue", Helvetica, Arial, sans-serif;
       letter-spacing: -0.05em;
@@ -23,23 +21,21 @@
       font: 64px "Helvetica Neue", Helvetica, Arial, sans-serif;
       letter-spacing: -0.05em;
       line-height: 48px;
-    {% if not compact %}
       display:block;
       float:left;
-    {% endif %}
     }
-    
+
     span.details {
       display:block;
       float:left;
       padding-top:18px;
       padding-left:5px;
     }
-  
+
     div.info {
       display:none;
     }
-    
+
     a {
       color: #666;
     }
@@ -50,23 +46,8 @@
     }
   </style>
 
-  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.2.6/jquery.min.js"></script>
+  <script src="{{ url_for('static', filename='vendor/jquery-3.7.1.min.js') }}"></script>
   <script type="text/javascript">
-    /* $(document).ready(function() {
-      $("span.city").css({ cursor:"hand" });
-      $("span.city").css({ cursor:"pointer" });
-
-      $("span.city").click(function() {
-        id = $(this).attr('id');
-        console.log(id)
-        if ($('div#'+id).is(':visible')) {
-          $('div#'+id).slideUp('fast');
-        } else {
-          $('div#'+id).slideDown('fast');
-        }
-      })
-    }) */
-
     function showinfo(id) {
       $("#cities .info").not('div#'+id).slideUp("fast");
       $('div#'+id).slideToggle('fast');
@@ -78,40 +59,32 @@
 <body>
   <div id="wrapper">
     <div class='city'>Cities for {{ traveller.name }}:</div>
-    <!-- in the past. on dopplr. -->
-    
+
     {% if not trips %}
     <p>There are no trips in Dopplr to show.</p>
     {% endif %}
- 
-    {% if compact %}
-      {% for city in stats.ordered.cities %}
-      <span class="city" style="color:#{{ stats.cities[city].rgb}};">{{ city }}</span>{% if not loop.last %}<span class="city" style="color:#e0e0e0;">&nbsp;/ </span>{% endif %}
-      {% endfor %}
-    {% else %}
-      <ul id="cities" class="">
-      {% for city in stats.ordered.cities %}
-    
-        <li class="{{ stats.cities[city].code }}">
-            <span class="city" style="color:#{{ stats.cities[city].rgb}};">{{ city }}</span> 
-            <span class="details">
-            {% if stats.cities[city].trips == 1 %}
-              <a href="/trip/{{ stats.cities[city].trip_list[0].id }}">{% else %}
-              <a href="#" onclick="javascript:return showinfo({{ stats.cities[city].id }})">{% endif %}
-              {{ stats.cities[city].trips }} trip{% if stats.cities[city].trips != 1 %}s{% endif %}<br>
-            {{ stats.cities[city].duration }} day{% if stats.cities[city].duration != 1 %}s{% endif %}</a>
-            </span><br style="clear:both;">
-            
-            <div class="info" id="{{ stats.cities[city].id }}">
-              {% for trip in stats.cities[city].trip_list | reverse %}
-                <a href="/trip/{{ trip.id }}">{{ trip.startdate.strftime("%B %Y") }}</a>{% if not loop.last %},{% endif %}
-              {% endfor %}</div>
-         </li>
-      {% endfor %}
-      </ul>
-    {% endif %}
-    
-    </div>      
+
+    <ul id="cities" class="">
+    {% for city in stats.ordered.cities %}
+      {% set info = stats.cities[city] %}
+      <li class="{{ info.code }}">
+          <span class="city" style="color:#{{ info.rgb }};">{{ city }}</span>
+          <span class="details">
+          {% if info.trips == 1 %}
+            <a href="{{ url_for('trip', trip_id=info.trip_list[0].id) }}">{% else %}
+            <a href="#" onclick="javascript:return showinfo('city-{{ info.id }}')">{% endif %}
+            {{ info.trips }} trip{% if info.trips != 1 %}s{% endif %}<br>
+          {{ info.duration }} day{% if info.duration != 1 %}s{% endif %}</a>
+          </span><br style="clear:both;">
+
+          <div class="info" id="city-{{ info.id }}">
+            {% for trip in info.trip_list | reverse %}
+              <a href="{{ url_for('trip', trip_id=trip.id) }}">{{ trip.startdate.strftime("%B %Y") }}</a>{% if not loop.last %},{% endif %}
+            {% endfor %}</div>
+       </li>
+    {% endfor %}
+    </ul>
+
   </div>
 </body>
 </html>

@@ -1,1 +1,30 @@
 """snaptrip: a static site of Dopplr trips and the Flickr photos taken on them."""
+import os
+from pathlib import Path
+
+from flask import Flask
+
+from snaptrip.config import load_config
+from snaptrip.export import load_trips
+from snaptrip.stats import trip_distances
+
+
+def create_app(config_path=None, today=None):
+    config = load_config(Path(config_path or os.environ.get("SNAPTRIP_CONFIG", "snaptrip.toml")))
+    trips = trip_distances(load_trips(config.export_dir, today=today), config.home_city)
+    nick = config.nick or next((trip["nick"] for trip in trips if trip["nick"]), None)
+
+    app = Flask(__name__)
+    app.config.update(
+        SNAPTRIP=config,
+        FREEZER_DESTINATION=str(config.build_dir),
+        FREEZER_RELATIVE_URLS=True,
+    )
+    app.extensions["snaptrip"] = {
+        "trips": trips,
+        "traveller": {"name": config.traveller_name, "nick": nick, "home_city": config.home_city},
+    }
+
+    from snaptrip import views
+    views.register(app)
+    return app
