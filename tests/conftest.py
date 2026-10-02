@@ -10,7 +10,7 @@ from snaptrip.stats import trip_distances
 @pytest.fixture
 def trips():
     """Fixture trips with distances, freshly loaded for each test."""
-    return trip_distances(load_trips(FIXTURE_EXPORT, today=TODAY), HOME_CITY)
+    return trip_distances(load_trips(FIXTURE_EXPORT, today=TODAY), [(None, HOME_CITY)])
 
 
 @pytest.fixture

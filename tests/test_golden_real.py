@@ -1,4 +1,8 @@
-"""Compare the port with the original on a real export, when one is present locally."""
+"""Compare the port with the original on a real export, when one is present locally.
+
+The original had a single home city, so this compares against a single-home
+run (data/home_city.json) even if snaptrip.toml lists dated homes.
+"""
 import json
 from datetime import date
 from pathlib import Path
@@ -24,7 +28,7 @@ def golden():
 def real_trips(golden):
     home_city = json.loads((DATA / "home_city.json").read_text())
     today = date.fromisoformat(golden["today"])
-    return trip_distances(load_trips(DATA, today=today), home_city)
+    return trip_distances(load_trips(DATA, today=today), [(None, home_city)])
 
 
 def test_distances(real_trips, golden):

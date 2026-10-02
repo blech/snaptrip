@@ -19,10 +19,40 @@ class Config:
     build_dir: Path
     traveller_name: str
     nick: str | None
-    home_city: dict
+    homes: list  # [(from_date or None, city dict)], sorted; the first applies from the start
     flickr_user: str | None
     tile_url: str
     attribution: str
+
+
+def _city(city, label):
+    missing = [field for field in HOME_CITY_FIELDS if field not in city]
+    if missing:
+        raise ConfigError(f"{label} is missing: {', '.join(missing)}")
+    return {"rgb": "cccccc", **city}
+
+
+def _homes(traveller):
+    """[(from_date or None, city)] from traveller.home_city or dated traveller.homes."""
+    home_city, homes = traveller.get("home_city"), traveller.get("homes")
+    if home_city and homes:
+        raise ConfigError("use traveller.home_city or traveller.homes, not both")
+    if home_city:
+        return [(None, _city(home_city, "traveller.home_city"))]
+    if not homes:
+        raise ConfigError(
+            "traveller.home_city is required (or dated traveller.homes): the export has "
+            "no home city, and trip distances depend on it")
+    result = []
+    for number, home in enumerate(homes, start=1):
+        home = dict(home)
+        start = home.pop("from", None)
+        if number > 1 and start is None:
+            raise ConfigError(f"traveller.homes[{number}] needs a 'from' date")
+        if result and result[-1][0] is not None and start <= result[-1][0]:
+            raise ConfigError("traveller.homes must be in date order")
+        result.append((None if number == 1 else start, _city(home, f"traveller.homes[{number}]")))
+    return result
 
 
 def load_config(path):
@@ -41,14 +71,7 @@ def load_config(path):
     name = traveller.get("name")
     if not name:
         raise ConfigError("traveller.name is required")
-    home_city = traveller.get("home_city")
-    if not home_city:
-        raise ConfigError(
-            "traveller.home_city is required: the export has no home city, "
-            "and trip distances depend on it")
-    missing = [field for field in HOME_CITY_FIELDS if field not in home_city]
-    if missing:
-        raise ConfigError(f"traveller.home_city is missing: {', '.join(missing)}")
+    homes = _homes(traveller)
 
     export_dir = directory("export_dir", "data")
     cache_dir = directory("cache_dir", "cache")
@@ -66,7 +89,7 @@ def load_config(path):
         build_dir=build_dir,
         traveller_name=name,
         nick=traveller.get("nick"),
-        home_city={"rgb": "cccccc", **home_city},
+        homes=homes,
         flickr_user=flickr.get("user"),
         tile_url=map_settings.get("tile_url", DEFAULT_TILE_URL),
         attribution=map_settings.get("attribution", DEFAULT_ATTRIBUTION),

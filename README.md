@@ -16,8 +16,8 @@ uv run flask --app snaptrip run --debug  # http://127.0.0.1:5000/
 
 1. Put your Dopplr export (the folder with `full_data.json` and `trips.ics`)
    somewhere, e.g. `data/`. It is ignored by git.
-2. Edit `snaptrip.toml`: `export_dir`, your name, your home city, and your
-   Flickr username or NSID.
+2. Edit `snaptrip.toml`: `export_dir`, your name, your home city (or dated
+   homes, if you moved), and your Flickr username or NSID.
 3. Get a Flickr API key at <https://www.flickr.com/services/apps/create/> and
    fetch photos (public photos only):
 

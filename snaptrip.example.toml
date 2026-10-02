@@ -19,6 +19,25 @@ latitude = 51.5084
 longitude = -0.125533
 rgb = "59ead8"
 
+# If you moved, replace [traveller.home_city] with dated homes. A trip leaves
+# from the home of the day before it starts and returns to the home of the
+# day it ends:
+#
+# [[traveller.homes]]
+# name = "London"
+# country = "United Kingdom"
+# country_code = "GB"
+# latitude = 51.5084
+# longitude = -0.125533
+#
+# [[traveller.homes]]
+# from = 2010-09-22
+# name = "San Francisco"
+# country = "United States"
+# country_code = "US"
+# latitude = 37.7749
+# longitude = -122.419
+
 [flickr]
 # A Flickr username or NSID. The API key comes from $FLICKR_API_KEY.
 user = "48600109393@N01"

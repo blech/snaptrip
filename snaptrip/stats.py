@@ -17,16 +17,27 @@ def _km(a, b):
     return int(geodesic((a["latitude"], a["longitude"]), (b["latitude"], b["longitude"])).km)
 
 
-def trip_distances(trips, home_city):
+def home_on(homes, day):
+    """The home city in effect on day; homes is [(from_date or None, city)], sorted."""
+    current = homes[0][1]
+    for start, city in homes:
+        if start is None or start <= day:
+            current = city
+    return current
+
+
+def trip_distances(trips, homes):
     """Work out where each trip started and ended, and how far each leg was.
 
-    Every trip starts and ends at home unless it chains on from, or sits
-    inside, the previous trip. Trips must be sorted by date.
+    homes is [(from_date or None, city)], sorted by date. A trip leaves from
+    the home of the day before it starts and returns to the home of the day
+    it ends, unless it chains on from, or sits inside, the previous trip.
+    Trips must be sorted by date.
     """
     previous = None
     for trip in trips:
-        trip["origin"] = home_city
-        trip["return"] = home_city
+        trip["origin"] = home_on(homes, trip["startdate"] - timedelta(days=1))
+        trip["return"] = home_on(homes, trip["finishdate"])
         if previous:
             if trip["startdate"] < previous["finishdate"]:
                 trip["origin"] = previous["city"]

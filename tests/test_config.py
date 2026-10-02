@@ -9,8 +9,8 @@ def test_loads_traveller_home_city_and_flickr_user(tmp_path):
     config = load_config(write_config(tmp_path))
     assert config.traveller_name == "Test Traveller"
     assert config.nick is None
-    assert config.home_city["name"] == "London"
-    assert config.home_city["latitude"] == HOME_CITY["latitude"]
+    assert config.homes[0][1]["name"] == "London"
+    assert config.homes[0][1]["latitude"] == HOME_CITY["latitude"]
     assert config.flickr_user == "48600109393@N01"
 
 
@@ -38,7 +38,7 @@ def test_relative_paths_resolve_against_config_directory(tmp_path):
     assert config.export_dir == (tmp_path / "data").resolve()
     assert config.cache_dir == (tmp_path / "cache").resolve()
     assert config.build_dir == (tmp_path / "build").resolve()
-    assert config.home_city["rgb"] == "cccccc"
+    assert config.homes[0][1]["rgb"] == "cccccc"
     assert config.flickr_user is None
 
 
@@ -72,3 +72,45 @@ def test_build_dir_must_not_contain_source_export_or_cache(tmp_path, build_dir):
 def test_build_dir_inside_project_is_fine(tmp_path):
     path = write_config(tmp_path)
     assert load_config(path).build_dir == (tmp_path / "build").resolve()
+
+
+def test_single_home_city_becomes_one_home_with_no_start_date(tmp_path):
+    config = load_config(write_config(tmp_path))
+    assert config.homes == [(None, {**HOME_CITY})]
+
+
+def test_dated_homes_are_parsed_in_order(tmp_path):
+    from datetime import date
+
+    from helpers import SAN_FRANCISCO
+    config = load_config(write_config(tmp_path, home_city=None, homes=[
+        HOME_CITY, {"from": date(2010, 9, 22), **SAN_FRANCISCO}]))
+    assert config.homes == [(None, HOME_CITY), (date(2010, 9, 22), SAN_FRANCISCO)]
+
+
+def test_home_city_and_homes_together_is_an_error(tmp_path):
+    with pytest.raises(ConfigError, match="not both"):
+        load_config(write_config(tmp_path, homes=[HOME_CITY]))
+
+
+@pytest.mark.parametrize("homes, message", [
+    ("none", "home_city is required"),
+    ("second-without-from", "needs a 'from' date"),
+    ("out-of-order", "in date order"),
+    ("missing-fields", r"traveller.homes\[2\] is missing: latitude, longitude"),
+])
+def test_invalid_homes(tmp_path, homes, message):
+    from datetime import date
+
+    from helpers import SAN_FRANCISCO
+    sf = {"from": date(2010, 9, 22), **SAN_FRANCISCO}
+    cases = {
+        "none": [],
+        "second-without-from": [HOME_CITY, SAN_FRANCISCO],
+        "out-of-order": [HOME_CITY, sf, {**HOME_CITY, "from": date(2009, 1, 1)}],
+        "missing-fields": [HOME_CITY, {"from": date(2010, 9, 22), "name": "San Francisco",
+                                       "country": "United States", "country_code": "US"}],
+    }
+    homes = cases[homes]
+    with pytest.raises(ConfigError, match=message):
+        load_config(write_config(tmp_path, home_city=None, homes=homes))

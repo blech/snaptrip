@@ -107,3 +107,16 @@ def test_pin_passes_accuracy_so_the_map_can_zoom(app, client):
     assert "return centermap(42.36, -71.06, 16)" in page
     assert "return centermap(42.3, -71.1, 6)" in page
     assert "map.setView([latitude, longitude], zoom_for(accuracy))" in page
+
+
+def test_map_starts_from_the_home_of_the_time(tmp_path):
+    from datetime import date
+
+    from helpers import HOME_CITY, SAN_FRANCISCO, TODAY, write_config
+    from snaptrip import create_app
+
+    config = write_config(tmp_path, home_city=None, homes=[
+        HOME_CITY, {"from": date(2008, 3, 1), **SAN_FRANCISCO}])
+    client = create_app(config, today=TODAY).test_client()
+    assert "var origin = [51.5084, -0.125533];" in text(client.get("/trip/101/"))
+    assert "var origin = [37.7749, -122.419];" in text(client.get("/trip/107/"))
