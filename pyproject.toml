@@ -8,6 +8,7 @@ dependencies = [
     "flask>=3.0",
     "frozen-flask>=1.0.2",
     "geopy>=2.4",
+    "python-dotenv>=1.2.4",
     "requests>=2.31",
 ]
 

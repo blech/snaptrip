@@ -21,8 +21,14 @@ uv run flask --app snaptrip run --debug  # http://127.0.0.1:5000/
 3. Get a Flickr API key at <https://www.flickr.com/services/apps/create/> and
    fetch photos (public photos only):
 
+   Put the key in a `.env` file in the project root (ignored by git), which
+   Flask reads automatically:
+
+   ```
+   FLICKR_API_KEY=your-key-here
+   ```
+
    ```bash
-   export FLICKR_API_KEY=...
    uv run flask --app snaptrip fetch-photos            # skips trips already fetched
    uv run flask --app snaptrip fetch-photos --refresh  # re-fetch everything
    uv run flask --app snaptrip fetch-photos --trip 4765
