@@ -116,3 +116,14 @@ def test_freeze_survives_unknown_and_null_transport_types(tmp_path):
     overview = (tmp_path / "build" / "overview" / "index.html").read_text()
     assert "images/other.png" in overview
     assert "None.png" not in overview and "spaceship.png" not in overview
+
+
+def test_freeze_leaves_unrelated_files_in_the_build_directory(app, runner):
+    build = Path(app.config["SNAPTRIP"].build_dir)
+    build.mkdir(parents=True)
+    (build / "CNAME").write_text("trips.example.org\n")
+    (build / "notes").mkdir()
+    (build / "notes" / "keep.md").write_text("mine\n")
+    assert runner.invoke(args=["freeze"]).exit_code == 0
+    assert (build / "CNAME").read_text() == "trips.example.org\n"
+    assert (build / "notes" / "keep.md").exists()

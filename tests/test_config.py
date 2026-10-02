@@ -56,3 +56,19 @@ def test_incomplete_home_city_names_missing_fields(tmp_path):
     with pytest.raises(ConfigError, match="latitude, longitude"):
         load_config(write_config(tmp_path, home_city={
             "name": "London", "country": "United Kingdom", "country_code": "GB"}))
+
+
+@pytest.mark.parametrize("build_dir", [".", "..", "export", "cache"])
+def test_build_dir_must_not_contain_source_export_or_cache(tmp_path, build_dir):
+    (tmp_path / "export").mkdir()
+    path = write_config(tmp_path, export_dir=tmp_path / "export")
+    text = path.read_text().replace(
+        f'build_dir = "{tmp_path / "build"}"', f'build_dir = "{build_dir}"')
+    path.write_text(text)
+    with pytest.raises(ConfigError, match="build_dir"):
+        load_config(path)
+
+
+def test_build_dir_inside_project_is_fine(tmp_path):
+    path = write_config(tmp_path)
+    assert load_config(path).build_dir == (tmp_path / "build").resolve()

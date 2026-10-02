@@ -50,12 +50,20 @@ def load_config(path):
     if missing:
         raise ConfigError(f"traveller.home_city is missing: {', '.join(missing)}")
 
+    export_dir = directory("export_dir", "data")
+    cache_dir = directory("cache_dir", "cache")
+    build_dir = directory("build_dir", "build")
+    for label, protected in (("the config directory", base), ("export_dir", export_dir),
+                            ("cache_dir", cache_dir)):
+        if build_dir == protected or build_dir in protected.parents:
+            raise ConfigError(f"build_dir must not be or contain {label} ({protected})")
+
     flickr = raw.get("flickr") or {}
     map_settings = raw.get("map") or {}
     return Config(
-        export_dir=directory("export_dir", "data"),
-        cache_dir=directory("cache_dir", "cache"),
-        build_dir=directory("build_dir", "build"),
+        export_dir=export_dir,
+        cache_dir=cache_dir,
+        build_dir=build_dir,
         traveller_name=name,
         nick=traveller.get("nick"),
         home_city={"rgb": "cccccc", **home_city},

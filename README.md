@@ -35,7 +35,8 @@ uv run flask --app snaptrip run --debug  # http://127.0.0.1:5000/
    ```
 
    `build/` uses relative links, so it can be hosted anywhere, including a
-   sub-path.
+   sub-path. `freeze` never deletes files it didn't write, and `build_dir`
+   may not be (or contain) the project, export or cache directory.
 
 ## Development
 

@@ -19,6 +19,8 @@ def create_app(config_path=None, today=None):
         SNAPTRIP=config,
         FREEZER_DESTINATION=str(config.build_dir),
         FREEZER_RELATIVE_URLS=True,
+        # Never delete files freeze didn't write: build_dir may be shared (CNAME, .git, docs).
+        FREEZER_REMOVE_EXTRA_FILES=False,
     )
     app.extensions["snaptrip"] = {
         "trips": trips,
