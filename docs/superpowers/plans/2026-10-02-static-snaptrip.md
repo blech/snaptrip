@@ -35,6 +35,20 @@
 4. A Flickr search with zero results (`"pages": 0`) and one with several pages must both terminate and collect every photo. Tests in Task 7.
 5. The frozen site must work under a sub-path (for example a GitHub Pages project site), so no frozen `href`/`src` may start with `/`. Test in Task 12.
 
+## Deliberate refinements of the spec
+
+Planning against the original code showed these were better choices. Don't revert them.
+
+- **Colours:** ported verbatim from NodeBox's formulas rather than via `colorsys`, which rounds differently in the last bit.
+- **Distances:** the golden harness uses geopy 1.23, whose default is geodesic, so distances are compared exactly instead of to ±1 km.
+- **Flickr extras:** `date_taken,geo,url_sq`. 75 px squares match the original layout. Tags aren't needed because "tagged" means "found by the machine-tag search".
+- **Empty years:** a year page with no starting trips renders the all-years overview instead of redirecting. A redirect would break relative links when frozen.
+- **Wording:** page text uses the original's third-person ("viewing someone else's trips") wording, because visitors to a public site aren't the traveller.
+- **Trip notes:** shown on the trip page under the heading.
+- **Same-city links:** previous/next trip to the same city, commented out in the original template, are shown now that they're correct.
+- **Test fixtures:** Flickr test responses are built inline in the tests rather than stored under `tests/fixtures/flickr/`.
+- **Map line:** the trip map draws the origin→destination line the spec describes. The original had this line commented out.
+
 ## File Structure
 
 ```
