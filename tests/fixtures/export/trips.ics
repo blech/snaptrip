@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+X-WR-CALNAME:Dopplr trips for Test Traveller
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//dopplr.com//
+BEGIN:VEVENT
+DTEND;VALUE=DATE:20070904
+UID:fixture101@dopplr.com
+DESCRIPTION:Mostly in New Hampshire\, but I flew in and out of Bos
+ ton.\n\nNo notes so far.
+GEO:42.3584;-71.0598
+SUMMARY:in Boston
+DTSTART;VALUE=DATE:20070828
+LOCATION:Boston\, MA\, United States
+END:VEVENT
+BEGIN:VEVENT
+DTEND;VALUE=DATE:20080310
+UID:fixture104@dopplr.com
+DESCRIPTION:Conference week.\n\nDim sum every day.
+SUMMARY:in Hong Kong
+DTSTART;VALUE=DATE:20080301
+LOCATION:Hong Kong\, Hong Kong
+END:VEVENT
+BEGIN:VEVENT
+DTEND;VALUE=DATE:20090105
+UID:fixture107@dopplr.com
+DESCRIPTION:No notes so far.
+SUMMARY:in New York
+DTSTART;VALUE=DATE:20081228
+LOCATION:New York\, NY\, United States
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,32 @@
+{
+  "places": [],
+  "beentheres": [],
+  "questions": [],
+  "answers": [],
+  "trips": [
+    {"id": 101, "url": "http://www.dopplr.com/trip/tester/101", "start": "2007-08-28", "finish": "2007-09-03", "outgoing_transport_type": "plane", "return_transport_type": "plane", "tag": [],
+     "city": {"name": "Boston", "country": "United States", "country_code": "US", "region": "MA", "woeid": "2367105", "geoname_id": 4930956, "latitude": 42.3584, "longitude": -71.0598, "rgb": "cb7258", "url": "http://www.dopplr.com/place/us/ma/boston"}},
+    {"id": 102, "url": "http://www.dopplr.com/trip/tester/102", "start": "2007-11-10", "finish": "2007-11-14", "outgoing_transport_type": "train", "return_transport_type": "train", "tag": [],
+     "city": {"name": "Paris", "country": "France", "country_code": "FR", "woeid": "615702", "geoname_id": 2988507, "latitude": 48.8534, "longitude": 2.3488, "rgb": "4a7bd0", "url": "http://www.dopplr.com/place/fr/paris"}},
+    {"id": 103, "url": "http://www.dopplr.com/trip/tester/103", "start": "2007-11-14", "finish": "2007-11-16", "outgoing_transport_type": "train", "return_transport_type": "train", "tag": [],
+     "city": {"name": "Lyon", "country": "France", "country_code": "FR", "woeid": "609125", "geoname_id": 2996944, "latitude": 45.7485, "longitude": 4.8467, "rgb": "e0a030", "url": "http://www.dopplr.com/place/fr/lyon"}},
+    {"id": 104, "url": "http://www.dopplr.com/trip/tester/104", "start": "2008-03-01", "finish": "2008-03-09", "outgoing_transport_type": "plane", "return_transport_type": "plane", "tag": [],
+     "city": {"name": "Hong Kong", "country": "Hong Kong", "country_code": "HK", "woeid": "2165352", "geoname_id": 1819729, "latitude": 22.2855, "longitude": 114.158, "rgb": "d04a8c", "url": "http://www.dopplr.com/place/hk/hong-kong"}},
+    {"id": 105, "url": "http://www.dopplr.com/trip/tester/105", "start": "2008-06-05", "finish": "2008-06-08", "outgoing_transport_type": "train", "return_transport_type": "car", "tag": [],
+     "city": {"name": "Edinburgh", "country": "United Kingdom", "country_code": "GB", "woeid": "19344", "geoname_id": 2650225, "latitude": 55.9502, "longitude": -3.1875, "rgb": "6c4ad0", "url": "http://www.dopplr.com/place/gb/edinburgh"}},
+    {"id": 106, "url": "http://www.dopplr.com/trip/tester/106", "start": "2008-06-09", "finish": "2008-06-10", "outgoing_transport_type": "car", "return_transport_type": "train", "tag": [],
+     "city": {"name": "Glasgow", "country": "United Kingdom", "country_code": "GB", "woeid": "21125", "geoname_id": 2648579, "latitude": 55.8651, "longitude": -4.2576, "rgb": "4ad08c", "url": "http://www.dopplr.com/place/gb/glasgow"}},
+    {"id": 107, "url": "http://www.dopplr.com/trip/tester/107", "start": "2008-12-28", "finish": "2009-01-04", "outgoing_transport_type": "plane", "return_transport_type": "plane", "tag": [],
+     "city": {"name": "New York", "country": "United States", "country_code": "US", "region": "NY", "woeid": "2459115", "geoname_id": 5128581, "latitude": 40.7143, "longitude": -74.006, "rgb": "f4334f", "url": "http://www.dopplr.com/place/us/ny/new-york"}},
+    {"id": 108, "url": "http://www.dopplr.com/trip/tester/108", "start": "2009-01-02", "finish": "2009-01-03", "outgoing_transport_type": "train", "return_transport_type": "train", "tag": [],
+     "city": {"name": "Philadelphia", "country": "United States", "country_code": "US", "region": "PA", "woeid": "2471217", "geoname_id": 4560349, "latitude": 39.9523, "longitude": -75.1638, "rgb": "8cd04a", "url": "http://www.dopplr.com/place/us/pa/philadelphia"}},
+    {"id": 109, "url": "http://www.dopplr.com/trip/tester/109", "start": "2009-05-01", "finish": "2009-05-03", "outgoing_transport_type": "ferry", "return_transport_type": "ferry", "tag": [],
+     "city": {"name": "Paris", "country": "France", "country_code": "FR", "woeid": "615702", "geoname_id": 2988507, "latitude": 48.8534, "longitude": 2.3488, "rgb": "4a7bd0", "url": "http://www.dopplr.com/place/fr/paris"}},
+    {"id": 110, "url": "http://www.dopplr.com/trip/tester/110", "start": "2010-12-20", "finish": "2011-01-05", "outgoing_transport_type": "plane", "return_transport_type": "plane", "tag": [],
+     "city": {"name": "Sydney", "country": "Australia", "country_code": "AU", "region": "NSW", "woeid": "1105779", "geoname_id": 2147714, "latitude": -33.8679, "longitude": 151.207, "rgb": "30a0e0", "url": "http://www.dopplr.com/place/au/nsw/sydney"}},
+    {"id": 111, "url": "http://www.dopplr.com/trip/tester/111", "start": "2013-09-20", "finish": "2013-09-23", "tag": [],
+     "city": {"name": "Berlin", "country": "Germany", "country_code": "DE", "woeid": "638242", "geoname_id": 2950159, "latitude": 52.5244, "longitude": 13.4105, "rgb": "d0c84a", "url": "http://www.dopplr.com/place/de/berlin"}},
+    {"id": 112, "url": "http://www.dopplr.com/trip/tester/112", "start": "2014-03-01", "finish": "2014-03-10", "outgoing_transport_type": "plane", "return_transport_type": "plane", "tag": [],
+     "city": {"name": "Tokyo", "country": "Japan", "country_code": "JP", "woeid": "1118370", "geoname_id": 1850147, "latitude": 35.6895, "longitude": 139.692, "rgb": "a04ad0", "url": "http://www.dopplr.com/place/jp/tokyo"}}
+  ]
+}
