@@ -95,3 +95,62 @@ def fetch_all(trips, api_key, nsid, cache_dir, http_get=None, refresh=False, now
         report(f"trip {trip['id']} ({trip['city']['name']}): "
                f"{len(data['tagged'])} tagged, {len(data['dated'])} by date")
     return failures
+
+
+def load_cache(cache_dir):
+    """Every cached trip response, keyed by trip id."""
+    caches = {}
+    for path in sorted((Path(cache_dir) / "flickr").glob("trip-*.json")):
+        caches[int(path.stem.removeprefix("trip-"))] = json.loads(path.read_text())
+    return caches
+
+
+def _tagged_index(caches):
+    index = {}
+    for trip_id, entry in caches.items():
+        for photo in entry["tagged"]:
+            index.setdefault(photo["id"], set()).add(trip_id)
+    return index
+
+
+def _decorate(photo, tagged, dated):
+    latitude = float(photo.get("latitude") or 0)
+    longitude = float(photo.get("longitude") or 0)
+    geo = (latitude, longitude) != (0.0, 0.0)
+    return {**photo,
+            "latitude": latitude, "longitude": longitude,
+            "tagged": tagged, "dated": dated, "dopplr": tagged,
+            "geo": geo, "accurate": geo and int(photo.get("accuracy") or 0) > 9,
+            "page_url": f"https://www.flickr.com/photos/{photo['owner']}/{photo['id']}/"}
+
+
+def photos_for_trip(trip_id, caches):
+    """Machine-tagged photos plus photos taken during the trip, or None if never fetched.
+
+    A photo found only by date is left out if it is machine-tagged to a
+    different trip.
+    """
+    entry = caches.get(trip_id)
+    if entry is None:
+        return None
+    tagged_elsewhere = _tagged_index(caches)
+    tagged_ids = {photo["id"] for photo in entry["tagged"]}
+    dated_ids = {photo["id"] for photo in entry["dated"]}
+
+    merged = {photo["id"]: photo for photo in entry["tagged"]}
+    for photo in entry["dated"]:
+        if photo["id"] in merged:
+            continue
+        if tagged_elsewhere.get(photo["id"], set()) - {trip_id}:
+            continue
+        merged[photo["id"]] = photo
+
+    photos = [_decorate(photo, photo_id in tagged_ids, photo_id in dated_ids)
+              for photo_id, photo in merged.items()]
+    photos.sort(key=lambda photo: (photo.get("datetaken", ""), photo["id"]))
+    total = len(photos)
+    tagtotal = sum(photo["tagged"] for photo in photos)
+    return {"photo": photos, "total": total, "subtotal": total,
+            "tagtotal": tagtotal, "totag": total - tagtotal,
+            "geototal": sum(photo["geo"] for photo in photos),
+            "fetched_at": entry.get("fetched_at")}
