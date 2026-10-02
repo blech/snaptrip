@@ -5,8 +5,8 @@ __pycache__/
 .venv/
 .pytest_cache/
 .superpowers/
-data/
-cache/
-build/
-snaptrip.toml
+/data/
+/cache/
+/build/
+/snaptrip.toml
 tests/golden/original/
