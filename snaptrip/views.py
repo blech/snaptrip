@@ -1,8 +1,8 @@
 """One function per page."""
-from flask import current_app, render_template
+from flask import abort, current_app, render_template
 from markupsafe import Markup
 
-from snaptrip import stats, worldmap
+from snaptrip import flickr, stats, worldmap
 
 
 def _trips():
@@ -44,6 +44,20 @@ def overview_year(year):
     return _overview(year)
 
 
+def trip(trip_id):
+    trips = _trips()
+    found = next((t for t in trips if t["id"] == trip_id), None)
+    if found is None:
+        abort(404)
+    config = current_app.config["SNAPTRIP"]
+    photos = None
+    if found["status"] != "Future":
+        photos = flickr.photos_for_trip(trip_id, flickr.load_cache(config.cache_dir))
+    return render_template("trip.html", trip=found, photos=photos,
+                           links=stats.links_for_trip(trips, trip_id),
+                           map_config={"tile_url": config.tile_url, "attribution": config.attribution})
+
+
 def not_found(error):
     return render_template("error.html", error="There is no such page."), 404
 
@@ -54,5 +68,5 @@ def register(app):
     app.add_url_rule("/helvetica/", "helvetica", helvetica)
     app.add_url_rule("/overview/", "overview", overview)
     app.add_url_rule("/overview/year/<int:year>/", "overview_year", overview_year)
-    app.add_url_rule("/trip/<int:trip_id>/", "trip", lambda trip_id: ("", 404))
+    app.add_url_rule("/trip/<int:trip_id>/", "trip", trip)
     app.register_error_handler(404, not_found)
