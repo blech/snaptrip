@@ -10,7 +10,8 @@ def _trips():
 
 
 def _template_globals():
-    return {"traveller": current_app.extensions["snaptrip"]["traveller"], "numbers": stats.NUMBERS}
+    return {"traveller": current_app.extensions["snaptrip"]["traveller"], "numbers": stats.NUMBERS,
+            "transport_icons": stats.TRANSPORT_ICONS}
 
 
 def index():

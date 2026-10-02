@@ -98,3 +98,21 @@ def test_freeze_writes_every_page_with_relative_links_that_resolve(app, runner):
             if target.is_dir():
                 target = target / "index.html"
             assert target.is_file(), f"{page}: broken link {url}"
+
+
+def test_freeze_survives_unknown_and_null_transport_types(tmp_path):
+    from helpers import FIXTURE_EXPORT, TODAY, write_config
+    from snaptrip import create_app
+
+    data = json.loads((FIXTURE_EXPORT / "full_data.json").read_text())
+    data["trips"][0]["outgoing_transport_type"] = "spaceship"
+    data["trips"][1]["return_transport_type"] = None
+    export = tmp_path / "export"
+    export.mkdir()
+    (export / "full_data.json").write_text(json.dumps(data))
+    app = create_app(write_config(tmp_path, export_dir=export), today=TODAY)
+    result = app.test_cli_runner().invoke(args=["freeze"])
+    assert result.exit_code == 0, result.output
+    overview = (tmp_path / "build" / "overview" / "index.html").read_text()
+    assert "images/other.png" in overview
+    assert "None.png" not in overview and "spaceship.png" not in overview

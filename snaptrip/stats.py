@@ -49,6 +49,11 @@ def trip_distances(trips, home_city):
     return trips
 
 
+# Dopplr transport types -> icon in static/images; anything else is "other".
+TRANSPORT_ICONS = {"plane": "plane", "train": "train", "car": "car", "bus": "bus",
+                   "ferry": "ferry", "motorcycle": "motorcycle", "cycle": "bicycle",
+                   "walk": "walk", "other": "other"}
+
 NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
            "seven", "eight", "nine", "ten"]
 
@@ -110,12 +115,12 @@ def build_stats(trips, kind, statyear=None):
         stats["countries"][country]["trips"] += 1
 
         if kind == "detail":
-            if "return_transport_type" in trip:
+            if trip.get("return_transport_type") is not None:
                 types = stats["types"].setdefault(
                     trip["return_transport_type"], {"trips": 0, "journeys": 0, "distance": 0})
                 types["trips"] += 0.5
                 types["distance"] += trip["distance"]["return"]
-            if "outgoing_transport_type" in trip:
+            if trip.get("outgoing_transport_type") is not None:
                 types = stats["types"].setdefault(
                     trip["outgoing_transport_type"], {"trips": 0, "journeys": 0, "distance": 0})
                 types["trips"] += 0.5

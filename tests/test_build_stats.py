@@ -53,3 +53,10 @@ def test_zero_durations_and_single_journey_do_not_divide_by_zero(trips):
     stats = build_stats([berlin], "detail")
     assert stats["countries"]["Germany"]["scaled"] == 0
     assert stats["types"]["plane"]["scaled"] == 0
+
+
+def test_null_transport_type_is_treated_as_absent(trips):
+    berlin = copy.deepcopy(next(t for t in trips if t["id"] == 111))
+    berlin["outgoing_transport_type"] = None
+    berlin["return_transport_type"] = None
+    assert build_stats([berlin], "detail")["types"] == {}
