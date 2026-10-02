@@ -1,0 +1,29 @@
+# Copy to snaptrip.toml and edit. Paths are relative to this file.
+# As shipped, this points at the test fixture so you can try snaptrip
+# without an export of your own.
+
+export_dir = "tests/fixtures/export"   # your Dopplr export, e.g. "data"
+cache_dir = "cache"
+build_dir = "build"
+
+[traveller]
+name = "Test Traveller"
+# nick = "tester"          # optional; read from the export's trip URLs
+
+# Dopplr exports have no home city, and trip distances need one.
+[traveller.home_city]
+name = "London"
+country = "United Kingdom"
+country_code = "GB"
+latitude = 51.5084
+longitude = -0.125533
+rgb = "59ead8"
+
+[flickr]
+# A Flickr username or NSID. The API key comes from $FLICKR_API_KEY.
+user = "48600109393@N01"
+
+[map]
+# Any XYZ tile server. Respect its usage policy and keep the attribution.
+tile_url = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

@@ -25,6 +25,7 @@ def create_app(config_path=None, today=None):
         "traveller": {"name": config.traveller_name, "nick": nick, "home_city": config.home_city},
     }
 
-    from snaptrip import views
+    from snaptrip import cli, views
     views.register(app)
+    cli.register(app)
     return app
