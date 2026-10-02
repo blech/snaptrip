@@ -227,3 +227,31 @@ def build_stats(trips, kind, statyear=None):
                 (entry["trips_blocks"] - len(entry["trips_blocks_l"])) * stats["block_width"])
 
     return stats
+
+
+def links_for_trip(trips, trip_id):
+    """Previous and next trips overall, and previous and next trips to the same city."""
+    index = next((i for i, trip in enumerate(trips) if trip["id"] == trip_id), None)
+    if index is None:
+        return {}
+    this = trips[index]
+
+    def summary(trip):
+        return {"id": trip["id"], "status": trip["status"], "city": trip["city"]["name"]}
+
+    links = {}
+    if index > 0:
+        links["prev"] = summary(trips[index - 1])
+    if index < len(trips) - 1:
+        links["next"] = summary(trips[index + 1])
+
+    same_city = [trip for trip in trips if trip["city"]["name"] == this["city"]["name"]]
+    city_index = next(i for i, trip in enumerate(same_city) if trip["id"] == trip_id)
+    if city_index > 0:
+        before = same_city[city_index - 1]
+        links["city_prev"] = {"id": before["id"], "status": before["status"]}
+    if city_index < len(same_city) - 1:
+        after = same_city[city_index + 1]
+        links["city_next"] = {"id": after["id"], "status": after["status"]}
+    links["city_ids"] = [trip["id"] for trip in same_city]
+    return links
