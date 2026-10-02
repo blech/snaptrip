@@ -78,3 +78,23 @@ def test_more_trips_links(client):
 
 def test_first_trip_has_a_next_link(client):
     assert 'href="/trip/102/">Paris</a>' in text(client.get("/trip/101/"))
+
+
+def test_html_in_notes_is_rendered(tmp_path):
+    import shutil
+
+    from helpers import FIXTURE_EXPORT, TODAY, write_config
+    from snaptrip import create_app
+
+    export = tmp_path / "export"
+    export.mkdir()
+    shutil.copy(FIXTURE_EXPORT / "full_data.json", export / "full_data.json")
+    ics = (FIXTURE_EXPORT / "trips.ics").read_text().replace(
+        "DESCRIPTION:Conference week.\\n\\nDim sum every day.",
+        'DESCRIPTION:Staying in <a href="http://example.org/hotel">the hotel</a>.'
+        "\\n\\n<strike>Dim sum</strike> every day.")
+    (export / "trips.ics").write_text(ics)
+    client = create_app(write_config(tmp_path, export_dir=export), today=TODAY).test_client()
+    page = text(client.get("/trip/104/"))
+    assert 'Staying in <a href="http://example.org/hotel">the hotel</a>.' in page
+    assert "<strike>Dim sum</strike> every day." in page

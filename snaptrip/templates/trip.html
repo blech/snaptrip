@@ -22,7 +22,8 @@
 
       {% if trip.notes %}
         {% for paragraph in trip.notes.split("\n\n") %}
-      <p class="notes">{{ paragraph }}</p>
+      {# Notes are the owner's own text from their export, often with 2000s-era HTML. #}
+      <p class="notes">{{ paragraph|safe }}</p>
         {% endfor %}
       {% endif %}
 
