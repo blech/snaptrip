@@ -44,6 +44,21 @@ uv run flask --app snaptrip run --debug  # http://127.0.0.1:5000/
    sub-path. `freeze` never deletes files it didn't write, and `build_dir`
    may not be (or contain) the project, export or cache directory.
 
+## Deploying to App Engine
+
+`deploy/app.yaml` serves the frozen site as static files (no application
+code), including the 2008-era URLs such as `/trip/4765` and
+`/overview/year/2008`. Build into `deploy/www` and deploy:
+
+```bash
+# snaptrip.toml: build_dir = "deploy/www"
+uv run flask --app snaptrip freeze
+gcloud app deploy deploy/app.yaml --project YOUR-PROJECT
+```
+
+`tests/test_deploy.py` checks that every frozen page, and the old URLs, are
+served by the handlers in `app.yaml`.
+
 ## Development
 
 ```bash

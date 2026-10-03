@@ -11,3 +11,4 @@ __pycache__/
 /snaptrip.toml
 tests/golden/original/
 /.env
+/deploy/www/
