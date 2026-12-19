@@ -5,6 +5,7 @@
 export_dir = "tests/fixtures/export"   # your Dopplr export, e.g. "data"
 cache_dir = "cache"
 build_dir = "build"
+# relative_urls = false    # link from the site root; needed for deploy/app.yaml
 
 [traveller]
 name = "Test Traveller"

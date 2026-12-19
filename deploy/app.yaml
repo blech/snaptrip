@@ -1,7 +1,7 @@
 # snaptrip on App Engine: a static site, no application code.
 #
-#   uv run flask --app snaptrip freeze      # with build_dir = "deploy/www"
-#   gcloud app deploy deploy/app.yaml --project snaptrip
+#   uv run flask --app snaptrip freeze      # see README for snaptrip.toml
+#   gcloud app deploy deploy/app.yaml --project snaptrip-hd
 #
 # Handlers are tried in order; the first whose url regex matches wins.
 # tests/test_deploy.py checks every frozen page and 2008-era URL resolves.
@@ -16,7 +16,7 @@ handlers:
 - url: /overview(/\w+)?/year/(\d+)
   static_files: www/overview/year/\2/index.html
   upload: www/overview/year/\d+/index\.html
-- url: /overview/\w+
+- url: /overview(/\w+)?
   static_files: www/overview/index.html
   upload: www/overview/index\.html
 - url: /where/\w*

@@ -42,6 +42,20 @@ def test_relative_paths_resolve_against_config_directory(tmp_path):
     assert config.flickr_user is None
 
 
+def test_urls_are_relative_unless_turned_off(tmp_path):
+    path = write_config(tmp_path)
+    assert load_config(path).relative_urls is True
+    path.write_text("relative_urls = false\n" + path.read_text())
+    assert load_config(path).relative_urls is False
+
+
+def test_relative_urls_must_be_a_boolean(tmp_path):
+    path = write_config(tmp_path)
+    path.write_text('relative_urls = "false"\n' + path.read_text())
+    with pytest.raises(ConfigError, match="relative_urls must be true or false"):
+        load_config(path)
+
+
 def test_missing_file_is_a_config_error(tmp_path):
     with pytest.raises(ConfigError, match="snaptrip.example.toml"):
         load_config(tmp_path / "snaptrip.toml")

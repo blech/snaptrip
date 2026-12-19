@@ -18,7 +18,7 @@ def create_app(config_path=None, today=None):
     app.config.update(
         SNAPTRIP=config,
         FREEZER_DESTINATION=str(config.build_dir),
-        FREEZER_RELATIVE_URLS=True,
+        FREEZER_RELATIVE_URLS=config.relative_urls,
         # Never delete files freeze didn't write: build_dir may be shared (CNAME, .git, docs).
         FREEZER_REMOVE_EXTRA_FILES=False,
     )

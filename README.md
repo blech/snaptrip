@@ -41,8 +41,9 @@ uv run flask --app snaptrip run --debug  # http://127.0.0.1:5000/
    ```
 
    `build/` uses relative links, so it can be hosted anywhere, including a
-   sub-path. `freeze` never deletes files it didn't write, and `build_dir`
-   may not be (or contain) the project, export or cache directory.
+   sub-path (set `relative_urls = false` for links from the site root).
+   `freeze` never deletes files it didn't write, and `build_dir` may not be
+   (or contain) the project, export or cache directory.
 
 ## Deploying to App Engine
 
@@ -51,13 +52,16 @@ code), including the 2008-era URLs such as `/trip/4765` and
 `/overview/year/2008`. Build into `deploy/www` and deploy:
 
 ```bash
-# snaptrip.toml: build_dir = "deploy/www"
+# snaptrip.toml: build_dir = "deploy/www" and relative_urls = false
 uv run flask --app snaptrip freeze
 gcloud app deploy deploy/app.yaml --project YOUR-PROJECT
 ```
 
+The old URLs sit at other depths than the pages they serve, so relative links
+would break on them; hence `relative_urls = false`.
+
 `tests/test_deploy.py` checks that every frozen page, and the old URLs, are
-served by the handlers in `app.yaml`.
+served by the handlers in `app.yaml`, and that links on the old URLs work.
 
 ## Development
 

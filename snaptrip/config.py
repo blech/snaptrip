@@ -23,6 +23,7 @@ class Config:
     flickr_user: str | None
     tile_url: str
     attribution: str
+    relative_urls: bool
 
 
 def _city(city, label):
@@ -81,6 +82,10 @@ def load_config(path):
         if build_dir == protected or build_dir in protected.parents:
             raise ConfigError(f"build_dir must not be or contain {label} ({protected})")
 
+    relative_urls = raw.get("relative_urls", True)
+    if not isinstance(relative_urls, bool):
+        raise ConfigError("relative_urls must be true or false")
+
     flickr = raw.get("flickr") or {}
     map_settings = raw.get("map") or {}
     return Config(
@@ -93,4 +98,5 @@ def load_config(path):
         flickr_user=flickr.get("user"),
         tile_url=map_settings.get("tile_url", DEFAULT_TILE_URL),
         attribution=map_settings.get("attribution", DEFAULT_ATTRIBUTION),
+        relative_urls=relative_urls,
     )
