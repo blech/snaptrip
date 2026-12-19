@@ -40,7 +40,7 @@ rgb = "59ead8"
 # longitude = -122.419
 
 [flickr]
-# A Flickr username or NSID. The API key comes from $FLICKR_API_KEY.
+# A Flickr username or NSID. The API key comes from the FLICKR_API_KEY env variable.
 user = "48600109393@N01"
 
 [map]
